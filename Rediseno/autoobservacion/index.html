@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autoobservación competitiva · Cancha Cero</title>
+<meta name="claude:search" content="Landing y registro interactivo de autoobservación para tenistas después de cada partido. El jugador responde seis bloques de preguntas de opción (previa, rival, estrategia, pausas, errores y presión) y recibe un resumen con su cadena observar-pensar-sentir-decidir, puntos ciegos y focos para el próximo partido. Estética de cancha de polvo de ladrillo con tipografía condensada.">
+<meta name="description" content="Después de cada partido, registrá cómo competiste: qué observaste, qué pensaste, qué sentiste y qué decidiste. La herramienta de autoobservación de la comunidad Cancha Cero.">
+<meta name="theme-color" content="#C8643F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --clay:#C8643F; --clay-d:#A94F2F; --naranja:#EC5E1A; --naranja-d:#B9420B; --tinta:#141414; --tinta-2:#232323;
+  --crema:#F4EDE1; --crema-2:#EADFCC; --verde:#1E5636; --verde-l:#7FB08F;
+  --gut:clamp(16px,5vw,48px); --max:1080px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--crema);color:var(--tinta);font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+img,svg{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.bebas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+.kick{font:800 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.sticker{display:inline-block;font:400 clamp(13px,3.2vw,16px)/1 "Archivo Black",sans-serif;text-transform:uppercase;background:var(--naranja);color:#fff;padding:.6em .9em .55em;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:800 17px/1 Inter,sans-serif;background:var(--naranja);color:#fff;padding:18px 26px;border-radius:999px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .2s;box-shadow:0 8px 0 var(--naranja-d)}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 var(--naranja-d)}
+.btn span{transition:transform .25s var(--ease)}
+@media (hover:hover){.btn:hover span{transform:translateX(4px)}}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ghost:active{transform:translateY(2px)}
+.btn.dark{background:var(--tinta);box-shadow:0 8px 0 #000}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* clay surface */
+.clay{background-color:var(--clay);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:#fff;position:relative;overflow:hidden}
+.lines{position:absolute;inset:0;pointer-events:none}
+.lines i{position:absolute;background:rgba(255,255,255,.85)}
+
+/* ---------- HERO ---------- */
+#hero{min-height:100svh;display:flex;flex-direction:column}
+#hero .lines i:nth-child(1){left:86%;top:-10%;bottom:-10%;width:6px;transform:rotate(6deg)}
+#hero .lines i:nth-child(2){left:-10%;right:-10%;top:90%;height:6px;transform:rotate(-3deg)}
+#hero .lines i:nth-child(3){left:8%;top:-10%;bottom:-10%;width:6px;transform:rotate(6deg);opacity:.4}
+#hero .lines i:nth-child(4){left:-10%;right:-10%;top:16%;height:4px;transform:rotate(-3deg);opacity:.35}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--gut);position:relative;z-index:2}
+.top img{height:22px;width:auto}
+.top .kick{opacity:.85}
+.hero-in{flex:1;display:grid;place-items:center;text-align:center;padding:10px var(--gut) 80px;position:relative;z-index:2}
+.hero-tag{transform:rotate(-4deg);margin-bottom:24px;background:var(--tinta)}
+.hero-in h1{font-size:clamp(62px,min(15.5vw,15vh),150px);text-shadow:0 6px 0 rgba(0,0,0,.14);max-width:12ch;margin:0 auto}
+.hero-in h1 em{font-style:normal;color:var(--tinta)}
+.hero-in p.lead{font-size:clamp(17px,4.4vw,21px);max-width:34ch;margin:20px auto 30px;font-weight:500}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.hero-meta span{font-size:13px;font-weight:700;background:rgba(0,0,0,.16);padding:8px 12px;border-radius:99px}
+.ball{width:clamp(56px,10vw,84px);position:absolute;z-index:3;filter:drop-shadow(0 10px 6px rgba(0,0,0,.25))}
+#hero .ball{right:calc(var(--gut) + 4%);top:22%;animation:bounce 2.4s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-38px) rotate(160deg)}}
+@media (prefers-reduced-motion:reduce){#hero .ball{animation:none}}
+@media (max-width:640px){#hero .ball{top:auto;bottom:3%;right:9%;width:46px}}
+.resume{display:none;margin-top:14px;font-size:14px;font-weight:600}
+.resume button{text-decoration:underline;font-weight:800}
+.resume.on{display:block}
+
+/* ---------- sections ---------- */
+section.sec{padding:clamp(72px,12vw,130px) 0}
+.sec h2{font-size:clamp(52px,11vw,100px)}
+.sec h2 .o{color:var(--naranja)}
+.sec .kick.k{color:var(--naranja);margin-bottom:16px;display:block}
+.prose{max-width:60ch}
+.prose p+p{margin-top:1em}
+
+/* why */
+#porque .grid{display:grid;gap:44px;align-items:start}
+@media (min-width:860px){#porque .grid{grid-template-columns:1fr 1fr;gap:70px}}
+#porque h2{margin-bottom:24px}
+.myths{display:grid;gap:12px}
+.myth{background:#fff;border-radius:20px;padding:20px 22px}
+.myth s{font:400 30px/1 "Bebas Neue";text-decoration-thickness:3px;text-decoration-color:var(--naranja);opacity:.7;display:block;margin-bottom:8px}
+.myth p{font-size:16px}
+.myth p b{color:var(--verde)}
+
+/* chain */
+#cadena{background:var(--tinta);color:#fff}
+#cadena .kick.k{color:var(--naranja)}
+#cadena .prose{opacity:.85;margin-top:20px}
+.chain{position:relative;margin:56px 0 30px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.chain::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:4px;background:#fff;opacity:.85;border-radius:4px}
+.link{position:relative;text-align:center;opacity:.35;transition:opacity .5s}
+.link.on{opacity:1}
+.link .dot{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--tinta-2);border:4px solid #fff;display:grid;place-items:center;font:400 30px/1 "Bebas Neue";transition:background .4s,transform .4s var(--ease)}
+.link.on .dot{background:var(--naranja);transform:scale(1.06)}
+.link h3{font:400 clamp(24px,3vw,34px)/1 "Bebas Neue"}
+.link p{font-size:13.5px;opacity:.7;margin-top:4px;line-height:1.35}
+#chain-ball{position:absolute;top:-10px;width:40px;left:0;transition:left .55s cubic-bezier(.5,0,.3,1);z-index:2;pointer-events:none}
+@media (max-width:760px){
+  .chain{grid-template-columns:1fr;gap:6px;padding-left:4px}
+  .chain::before{left:34px;right:auto;top:30px;bottom:30px;width:4px;height:auto}
+  .link{display:grid;grid-template-columns:76px 1fr;align-items:center;text-align:left;column-gap:14px}
+  .link .dot{width:64px;height:64px;margin:0;grid-row:span 2}
+  .link h3{align-self:end}
+  .link p{align-self:start}
+  #chain-ball{display:none}
+}
+.finality{background:var(--tinta-2);border-radius:22px;padding:24px;max-width:760px}
+.finality p{font-size:clamp(17px,2.4vw,20px)}
+.finality p b{color:var(--naranja)}
+
+/* blocks */
+.blocks{display:grid;gap:14px;margin-top:40px}
+@media (min-width:700px){.blocks{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.blocks{grid-template-columns:repeat(3,1fr)}}
+.blk{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.blk .num{font:400 76px/.8 "Bebas Neue";color:var(--naranja)}
+.blk h3{font:400 34px/1 "Bebas Neue"}
+.blk p{font-size:15.5px;color:#3a3a3a}
+.blk small{margin-top:auto;font-weight:700;font-size:13px;color:var(--verde)}
+
+/* how */
+#como{background:var(--verde);color:#fff}
+#como .kick.k{color:#F7B58F}
+#como h2 .o{color:#F7B58F}
+.steps{display:grid;gap:14px;margin:40px 0}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.stp{background:rgba(255,255,255,.08);border-radius:22px;padding:24px}
+.stp b{font:400 48px/1 "Bebas Neue";color:#F7B58F;display:block}
+.stp h3{font:400 30px/1 "Bebas Neue";margin:6px 0 8px}
+.stp p{font-size:15.5px;opacity:.88}
+.npi{display:flex;gap:18px;align-items:center;background:var(--crema);color:var(--tinta);border-radius:22px;padding:22px;max-width:760px}
+.npi .chip{flex:none;transform:rotate(-4deg)}
+.npi p{font-size:16px}
+@media (max-width:600px){.npi{flex-direction:column;align-items:flex-start}}
+
+/* cta */
+#empezar{text-align:center}
+#empezar h2{max-width:12ch;margin:0 auto 18px}
+#empezar p{max-width:46ch;margin:0 auto 30px}
+.modes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.modes .btn.ghost{color:#fff}
+.pick{display:grid;gap:14px;max-width:880px;margin:0 auto;text-align:left}
+@media (min-width:720px){.pick{grid-template-columns:1fr 1fr}}
+.mode{background:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;text-align:left;box-shadow:0 3px 0 var(--crema-2);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.mode:active{transform:translateY(3px)}
+@media (hover:hover){.mode:hover{box-shadow:0 0 0 3px var(--naranja)}}
+.mode .sticker{transform:rotate(-3deg)}
+.mode.full .sticker{background:var(--tinta)}
+.mode b{font:400 clamp(30px,8.4vw,40px)/1 "Bebas Neue";white-space:nowrap}
+.mode p{font-size:15.5px;color:#3a3a3a;margin:0 !important;max-width:none !important}
+.mode em{font-style:normal;font-weight:800;color:var(--verde);margin-top:auto}
+.more{background:#fff;border-radius:24px;padding:24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.more p{max-width:56ch}
+.more b{font:400 30px/1 "Bebas Neue";display:block;margin-bottom:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* history */
+#historial{display:none;padding:0 0 70px}
+#historial.on{display:block}
+.hist{display:grid;gap:10px;margin-top:20px}
+.hrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 18px;text-align:left;width:100%}
+.hrow .d{font:400 26px/1 "Bebas Neue";color:var(--naranja);min-width:64px}
+.hrow .r{font-weight:700}
+.hrow .r small{display:block;font-weight:500;color:#666;font-size:13px}
+.hrow .go{font-weight:800;color:var(--verde)}
+
+footer{background:var(--tinta);color:#fff;padding:34px var(--gut) 40px;text-align:center;font-size:13px}
+footer img{height:20px;width:auto;margin:0 auto 12px}
+footer p{opacity:.55}
+footer a{opacity:.9}
+
+/* ================= RUNNER ================= */
+#runner{position:fixed;inset:0;z-index:50;background:var(--crema);display:none;flex-direction:column}
+#runner.on{display:flex}
+.r-head{padding:max(12px,env(safe-area-inset-top)) var(--gut) 10px;background:var(--crema);position:relative;z-index:3}
+.r-row{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
+.r-ico{width:42px;height:42px;border-radius:50%;background:var(--crema-2);font-size:20px;line-height:42px;text-align:center;flex:none;font-weight:700}
+.r-ico[disabled]{opacity:.3;pointer-events:none}
+.r-lab{flex:1;min-width:0}
+.r-lab .kick{display:block;color:var(--naranja);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-lab small{font-size:12.5px;font-weight:600;color:#7a6f60}
+.track{max-width:760px;margin:10px auto 0;height:30px;border-radius:10px;position:relative;overflow:visible}
+.track .ln{position:absolute;left:12px;right:12px;top:13px;height:4px;background:rgba(255,255,255,.55);border-radius:4px}
+.track .fill{position:absolute;left:12px;top:13px;height:4px;background:#fff;border-radius:4px;width:0;transition:width .5s var(--ease)}
+.track .tk{position:absolute;top:7px;width:4px;height:16px;background:#fff;border-radius:2px;opacity:.7}
+.track img{position:absolute;top:-2px;width:34px;height:34px;margin-left:-17px;left:12px;transition:left .5s var(--ease),transform .5s var(--ease);filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.r-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative}
+.r-in{max-width:760px;margin:0 auto;padding:22px var(--gut) 30px;min-height:100%;display:flex;flex-direction:column}
+.r-foot{padding:12px var(--gut) max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--crema) 30%);position:relative;z-index:3}
+.r-foot .r-row{justify-content:flex-end;gap:14px}
+.r-foot .hint{flex:1;font-size:13px;color:#7a6f60;font-weight:600}
+.scr{animation:scrin .45s var(--ease)}
+.scr.back{animation:scrback .45s var(--ease)}
+@keyframes scrin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes scrback{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.scr,.scr.back{animation:none}}
+.qn{font:400 22px/1 "Bebas Neue";color:var(--naranja);letter-spacing:.05em}
+.qt{font:400 clamp(34px,7.4vw,54px)/.95 "Bebas Neue";margin:8px 0 8px;letter-spacing:.005em}
+.qh{font-size:14px;font-weight:600;color:#7a6f60;margin-bottom:20px}
+.opts{display:grid;gap:9px}
+@media (min-width:640px){.opts.cols{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:16px;padding:16px 16px;font-weight:600;font-size:16.5px;line-height:1.3;box-shadow:0 2px 0 var(--crema-2);transition:background .18s,color .18s,transform .18s}
+.opt:active{transform:scale(.985)}
+.opt .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2.5px solid #cfc4b2;display:grid;place-items:center;transition:all .18s}
+.opt.multi .mk{border-radius:7px}
+.opt.sel{background:var(--naranja);color:#fff;box-shadow:0 3px 0 var(--naranja-d)}
+.opt.sel .mk{border-color:#fff;background:#fff}
+.opt.sel .mk::after{content:"";width:10px;height:6px;border-left:3px solid var(--naranja);border-bottom:3px solid var(--naranja);transform:rotate(-45deg) translate(1px,-1px)}
+.opt.npi-o{background:transparent;box-shadow:inset 0 0 0 2px #d9cdb9;color:#6b5f50}
+.opt.npi-o.sel{background:var(--tinta);color:#fff;box-shadow:none}
+.opt.npi-o.sel .mk::after{border-color:var(--tinta)}
+.mx{display:grid;gap:18px}
+.mx h4{font:400 26px/1 "Bebas Neue";margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:12px 16px;border-radius:99px;background:#fff;font-weight:700;font-size:15px;box-shadow:0 2px 0 var(--crema-2);transition:background .18s,color .18s}
+.pill.sel{background:var(--naranja);color:#fff}
+.pill.npi-o.sel{background:var(--tinta)}
+.field{display:block;margin-top:8px}
+.field span{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.inp{width:100%;background:#fff;border:2px solid transparent;border-radius:14px;padding:16px;font-size:18px;font-weight:600;outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--naranja)}
+textarea.inp{min-height:150px;resize:vertical;font-weight:500;font-size:16px;line-height:1.5}
+.rivals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rivals .pill{display:inline-flex;align-items:center;gap:8px}
+.rivals .pill small{font-weight:600;opacity:.6;font-size:12px}
+.sets{display:grid;gap:8px;margin-top:22px;max-width:360px}
+.sets .hd,.set{display:grid;grid-template-columns:70px 1fr 1fr;gap:8px;align-items:center}
+.sets .hd{font:800 11px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:#7a6f60}
+.set b{font:400 22px/1 "Bebas Neue";color:var(--naranja)}
+.set input{text-align:center;padding:12px 6px;font:400 30px/1 "Bebas Neue"}
+.banner{background:var(--verde);color:#fff;border-radius:16px;padding:14px 16px;font-size:14.5px;font-weight:600;margin-bottom:18px}
+/* cover */
+.cover{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;padding:max(24px,env(safe-area-inset-top)) var(--gut) max(26px,env(safe-area-inset-bottom))}
+.cover .lines i:nth-child(1){left:-10%;right:-10%;top:24%;height:5px;transform:rotate(-4deg)}
+.cover .lines i:nth-child(2){left:78%;top:-10%;bottom:-10%;width:5px;transform:rotate(7deg)}
+.cover .ci{position:relative;z-index:2;max-width:760px;margin:0 auto;width:100%}
+.cover .big{font:400 clamp(140px,40vw,280px)/.75 "Bebas Neue";color:var(--tinta);opacity:.9}
+.cover h2{font:400 clamp(52px,13vw,100px)/.88 "Bebas Neue";margin:14px 0 18px}
+.cover p{font-size:clamp(16px,4.2vw,19px);max-width:44ch;font-weight:500}
+.cover .meta{margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.cover .acts{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.cover .btn.ghost{color:#fff}
+.cover .banner{max-width:520px;margin-top:22px;background:rgba(0,0,0,.22)}
+
+/* ================= RESUMEN ================= */
+#resumen{display:none;position:fixed;inset:0;z-index:60;background:var(--crema);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#resumen.on{display:block}
+.rs-hero{padding:max(18px,env(safe-area-inset-top)) var(--gut) 56px}
+.rs-hero .lines i:nth-child(1){right:7%;top:-10%;bottom:-10%;width:5px;transform:rotate(9deg)}
+.rs-hero .lines i:nth-child(2){left:-10%;right:-10%;bottom:14%;height:5px;transform:rotate(-3deg)}
+.rs-hero .top{padding:0 0 30px}
+.rs-hi{position:relative;z-index:2;max-width:var(--max);margin:0 auto}
+.rs-hi .sticker{transform:rotate(-3deg);background:var(--tinta)}
+.rs-hi h1{font:400 clamp(60px,15vw,140px)/.85 "Bebas Neue";margin:20px 0 10px}
+.rs-hi .sub{font:400 clamp(24px,6vw,36px)/1 "Bebas Neue";opacity:.95}
+.rs-x{background:rgba(0,0,0,.18);color:#fff}
+.rs-sec{padding:44px 0}
+.rs-sec h2{font:400 clamp(44px,9vw,72px)/.9 "Bebas Neue";margin-bottom:10px}
+.rs-sec h2 .o{color:var(--naranja)}
+.rs-sec .lead{max-width:56ch;color:#3e3e3e;margin-bottom:24px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.vs .card{border-radius:22px;padding:22px;background:#fff}
+.vs .card.dec{background:var(--tinta);color:#fff}
+.vs .kick{opacity:.6;display:block;margin-bottom:10px}
+.vs .val{font:400 clamp(34px,7vw,58px)/.9 "Bebas Neue"}
+.vs .card.dec .val{color:var(--naranja)}
+.vs .card small{display:block;margin-top:8px;font-size:14px;opacity:.75}
+.vs .neq{display:grid;place-items:center;font:400 clamp(48px,9vw,80px)/1 "Bebas Neue";color:var(--naranja)}
+@media (max-width:560px){.vs{grid-template-columns:1fr}.vs .neq{font-size:44px;line-height:.6}}
+.verdict{margin-top:14px;background:var(--verde);color:#fff;border-radius:22px;padding:20px 22px;font-size:17px;font-weight:600}
+.map{display:grid;gap:10px}
+@media (min-width:760px){.map{grid-template-columns:repeat(3,1fr)}}
+.mcell{background:#fff;border-radius:20px;padding:18px 20px;display:grid;gap:10px}
+.mcell h3{font:400 28px/1 "Bebas Neue"}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.meter i{height:10px;border-radius:6px;background:var(--crema-2)}
+.mcell[data-l="2"] .meter i,.mcell[data-l="1"] .meter i:nth-child(-n+2),.mcell[data-l="0"] .meter i:first-child{background:var(--naranja)}
+.mcell[data-l="2"] .meter i{background:var(--verde)}
+.mcell .lv{font-weight:800;font-size:14px}
+.mcell[data-l="na"] .lv{color:#8a7f70}
+.tabs{display:inline-flex;background:var(--crema-2);border-radius:999px;padding:5px;margin-bottom:18px}
+.tabs button{padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:background .25s,color .25s}
+.tabs button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.tabs button[disabled]{opacity:.4}
+.crow{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:16px 0;border-top:2px dashed var(--crema-2);align-items:start}
+.crow:first-child{border-top:0}
+.crow b{font:400 28px/1 "Bebas Neue";color:var(--naranja)}
+.crow b small{display:block;font:600 12px/1.3 Inter;color:#8a7f70;margin-top:4px;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#fff;border-radius:99px;padding:8px 12px;font-size:14px;font-weight:600}
+.chips span.mut{background:transparent;box-shadow:inset 0 0 0 2px var(--crema-2);color:#8a7f70}
+.chainbox{background:#fff0;border-radius:22px}
+@media (max-width:560px){.crow{grid-template-columns:1fr;gap:8px}}
+.blind{background:var(--tinta);color:#fff;border-radius:24px;padding:24px}
+.blind .n{font:400 90px/.8 "Bebas Neue";color:var(--naranja)}
+.blind p{opacity:.85;margin:10px 0 16px;max-width:52ch}
+.blind .chips span{background:var(--tinta-2);color:#fff}
+.focus{display:grid;gap:12px}
+@media (min-width:760px){.focus{grid-template-columns:repeat(3,1fr)}}
+.fc{background:#fff;border-radius:22px;padding:22px}
+.fc .t{font:400 32px/1 "Bebas Neue";color:var(--naranja);margin-bottom:8px}
+.fc p{font-size:15.5px}
+.fc .doit{margin-top:12px;padding-top:12px;border-top:2px dashed var(--crema-2);font-size:14.5px;font-weight:600}
+.fc .doit::before{content:"Próximo partido → ";color:var(--verde);font-weight:800}
+.rival{border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.rival .lines i:nth-child(1){right:10%;top:-10%;bottom:-10%;width:4px;transform:rotate(8deg);opacity:.6}
+.rival > *{position:relative;z-index:2}
+.rival h3{font:400 clamp(40px,8vw,60px)/.9 "Bebas Neue"}
+.rival .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.rival .tags span{background:rgba(0,0,0,.2);padding:7px 11px;border-radius:99px;font-size:13px;font-weight:700}
+.rgrid{display:grid;gap:12px}
+@media (min-width:700px){.rgrid{grid-template-columns:1fr 1fr}}
+.rgrid div{background:rgba(255,255,255,.14);border-radius:16px;padding:14px 16px}
+.rgrid b{font:400 22px/1 "Bebas Neue";display:block;margin-bottom:4px;color:var(--tinta)}
+.rgrid p{font-size:14.5px}
+.join{background:var(--tinta);color:#fff;border-radius:28px;padding:clamp(24px,5vw,44px)}
+.join h2{color:#fff}
+.join p{opacity:.85;max-width:52ch}
+.form{display:grid;gap:10px;margin:22px 0;max-width:520px}
+.form .inp{background:var(--tinta-2);color:#fff;font-size:16px}
+.form .inp::placeholder{color:#8d8d8d}
+.join .ok{display:none;background:var(--verde);border-radius:16px;padding:16px;font-weight:600;margin:18px 0;max-width:520px}
+.join .ok.on{display:block}
+.join .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.join .btn.ghost{color:#fff}
+.small-note{font-size:12.5px;opacity:.55;margin-top:14px}
+.rs-end{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px 0 60px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:90;transition:all .35s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- ================= LANDING ================= -->
+<header id="hero" class="clay">
+  <div class="lines"><i></i><i></i><i></i><i></i></div>
+  <div class="top">
+    <img src="img/cancha-cero-logo-blanco.webp" alt="Cancha Cero">
+    <span class="kick">Comunidad</span>
+  </div>
+  <img class="ball" src="img/pelota-de-tenis.webp" alt="" aria-hidden="true">
+  <div class="hero-in">
+    <div>
+      <span class="sticker hero-tag">Autoobservación competitiva</span>
+      <h1 class="bebas">El partido no termina en el <em>último punto</em></h1>
+      <p class="lead">Después de cada partido, unos minutos para entender cómo competiste. No solo si ganaste o perdiste: qué observaste, qué sentiste y qué decidiste.</p>
+      <div class="modes"><button class="btn dark" data-start="corta">Registro rápido · 4 min <span>→</span></button><button class="btn ghost" data-start="completa">Completo · 10 min</button></div>
+      <p class="resume" id="resume">Tenés un registro a medio hacer. <button data-resume>Retomarlo</button></p>
+      <div class="hero-meta"><span>6 bloques</span><span>Rápido: 18 preguntas</span><span>Completo: 44</span><span>Casi todo tocando opciones</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="porque">
+  <div class="wrap grid">
+    <div class="rv">
+      <span class="kick k">Por qué registrar</span>
+      <h2 class="bebas">El marcador <span class="o">no te cuenta</span> todo</h2>
+      <div class="prose">
+        <p>Casi todos los jugadores evalúan su partido con dos cosas: el resultado y cómo sintieron la pelota. Las dos mienten bastante.</p>
+        <p>Podés ganar jugando a lo que propone el rival, y perder tomando buenas decisiones. Si no sabés distinguirlo, el próximo partido arrancás de cero.</p>
+        <p>Este registro te enseña a mirar lo que importa: al rival, tu estrategia, tus pausas y lo que hacés cuando aparecen el error y la presión.</p>
+      </div>
+    </div>
+    <div class="myths rv">
+      <div class="myth"><s>"Hoy jugué mal"</s><p>¿Mal en qué? ¿Con qué golpe, en qué momento, desde dónde decidiste? <b>Sin datos no hay corrección.</b></p></div>
+      <div class="myth"><s>"Tengo que recuperar las sensaciones"</s><p>No necesitás sentir bien la pelota para competir. <b>Necesitás una idea clara de qué hacer sin ellas.</b></p></div>
+      <div class="myth"><s>"Gané, así que estuvo bien"</s><p>El resultado no dice si tus decisiones fueron buenas. <b>Lo que se repite son las decisiones, no el marcador.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cadena">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick k">El concepto</span>
+      <h2 class="bebas">La cadena de la <span class="o" style="color:var(--naranja)">competencia</span></h2>
+      <p class="prose">Cada vez que registrás un partido, recorrés la misma secuencia. Repetida partido tras partido, se vuelve tu forma de pensar el tenis.</p>
+    </div>
+    <div class="chain" id="chain">
+      <img id="chain-ball" src="img/pelota-de-tenis.webp" alt="" aria-hidden="true">
+      <div class="link"><div class="dot">1</div><h3>Qué observé</h3><p>El rival, el punto, la situación</p></div>
+      <div class="link"><div class="dot">2</div><h3>Qué pensé</h3><p>Lo que me dije después</p></div>
+      <div class="link"><div class="dot">3</div><h3>Qué sentí</h3><p>Bronca, miedo, ansiedad, confianza</p></div>
+      <div class="link"><div class="dot">4</div><h3>En el cuerpo</h3><p>Tensión, respiración, piernas</p></div>
+      <div class="link"><div class="dot">5</div><h3>Qué decidí</h3><p>Desde la probabilidad o desde el miedo</p></div>
+      <div class="link"><div class="dot">6</div><h3>Cómo actué</h3><p>Lo que pasó en la cancha</p></div>
+    </div>
+    <div class="finality rv">
+      <p>La idea no es que dejes de sentir emociones, de cometer errores o de depender de las buenas sensaciones. Es que aprendas a <b>competir, encontrar soluciones y decidir bien</b>, aparezca lo que aparezca durante el partido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bloques">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick k">Qué vas a registrar</span>
+      <h2 class="bebas">Seis bloques, <span class="o">un partido</span></h2>
+    </div>
+    <div class="blocks" id="blocks"></div>
+  </div>
+</section>
+
+<section class="sec" id="como">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick k">Cómo se usa</span>
+      <h2 class="bebas">Después de cada partido, <span class="o">siempre</span></h2>
+    </div>
+    <div class="steps">
+      <div class="stp rv"><b>01</b><h3>Jugás</h3><p>Torneo, interclubes, amistoso o entrenamiento. Todos los partidos sirven.</p></div>
+      <div class="stp rv"><b>02</b><h3>Registrás</h3><p>Con el partido fresco, en el vestuario o en el auto. Tocás opciones; escribir es opcional.</p></div>
+      <div class="stp rv"><b>03</b><h3>Leés tu partido</h3><p>Ves tu cadena, tus puntos ciegos y qué llevarte al próximo. El rival queda guardado para la revancha.</p></div>
+    </div>
+    <div class="npi rv">
+      <span class="sticker chip">No pude identificarlo</span>
+      <p>Esta opción aparece en muchas preguntas y <b>no te resta nada</b>. Te muestra lo que todavía no estás mirando: ahí empieza el trabajo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="empezar">
+  <div class="wrap rv">
+    <span class="kick k" style="color:var(--naranja)">Tu turno</span>
+    <h2 class="bebas">Pensá en tu <span class="o">último partido</span></h2>
+    <p>Rival, marcador, cómo llegaste, qué pasó en los puntos importantes. Con eso alcanza para arrancar.</p>
+    <div class="pick">
+      <button class="mode" data-start="corta"><span class="sticker">Rápido</span><b>18 preguntas · ~4 min</b><p>Lo esencial de cada bloque: el rival, tu estrategia y la cadena completa en los momentos de presión. Para registrar todos tus partidos.</p><em>Empezar →</em></button>
+      <button class="mode full" data-start="completa"><span class="sticker">Completo</span><b>44 preguntas · ~10 min</b><p>Los seis bloques a fondo: la previa, recursos y desplazamientos del rival, tus pausas, y qué pasa en tu cabeza y tu cuerpo después del error.</p><em>Empezar →</em></button>
+    </div>
+  </div>
+</section>
+
+<section id="historial">
+  <div class="wrap">
+    <span class="kick" style="color:var(--naranja)">Tus registros</span>
+    <div class="hist" id="hist"></div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/cancha-cero-logo-blanco.webp" alt="Cancha Cero">
+  <p>Metodología Cancha Cero · Santiago Romañach, psicólogo de tenis · <a href="https://www.instagram.com/santiagoromanach/" target="_blank" rel="noopener">@santiagoromanach</a></p>
+  <p style="margin-top:6px">Tus respuestas se guardan en este dispositivo.</p>
+</footer>
+
+<!-- ================= RUNNER ================= -->
+<div id="runner" role="dialog" aria-modal="true" aria-label="Registro del partido">
+  <div class="r-head">
+    <div class="r-row">
+      <button class="r-ico" id="r-back" aria-label="Atrás">←</button>
+      <div class="r-lab"><span class="kick" id="r-sec">Bloque 1</span><small id="r-count"></small></div>
+      <button class="r-ico" id="r-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="track clay" id="track"><div class="ln"></div><div class="fill" id="r-fill"></div><img id="r-ball" src="img/pelota-de-tenis.webp" alt=""></div>
+  </div>
+  <div class="r-body" id="r-body"><div class="r-in" id="r-in"></div></div>
+  <div class="r-foot" id="r-foot">
+    <div class="r-row"><span class="hint" id="r-hint"></span><button class="btn" id="r-next">Seguir <span>→</span></button></div>
+  </div>
+</div>
+
+<!-- ================= RESUMEN ================= -->
+<div id="resumen" role="dialog" aria-modal="true" aria-label="Resumen del partido"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== CONFIG ===================== */
+const CONFIG = {
+  // URL del Apps Script publicado como app web (ver apps-script.gs). Vacío = no se envía nada.
+  endpoint: "",
+  calendly: "https://calendly.com/canchacero/entrevista-de-admision-programa-online-cancha-ce-clon",
+  instagram: "https://www.instagram.com/santiagoromanach/"
+};
+const LS = {draft:"cc_obs_draft_v1", matches:"cc_obs_matches_v1", rivals:"cc_obs_rivals_v1", id:"cc_obs_uid"};
+
+/* ===================== DATOS: PREGUNTAS ===================== */
+// t: tipo (single|multi|date|rival|result|matrix|note) · o: opciones · sc: puntaje por opción (2 sólido, 1 por momentos, 0 a trabajar, null sin dato)
+// k: etiqueta corta (resumen) · if: condición
+const NPI = /^(No pude identificarlo|No lo observé|No utilicé|Ninguna en particular|No sentí demasiada presión|No encontré un patrón claro|No los aproveché|No encontré algo|No tomé decisiones conscientes|No necesité modificar)/;
+const EXCL = /^(No pude identificarlo|No lo observé|No utilicé|Ninguna en particular|No sentí demasiada presión|No encontré un patrón claro|No los aproveché)/;
+const BODY = ["Tensión en el brazo","Tensión en la mano y mayor presión sobre la empuñadura","Tensión en los hombros o el cuello","Rigidez corporal","Piernas pesadas o falta de movilidad","Respiración acelerada","Presión en el pecho","Malestar en el estómago","Aumento de las pulsaciones","No pude identificarlo"];
+
+const SECTIONS = [
+ {n:"01", title:"El partido y la previa", short:"Partido y previa",
+  obj:"Cómo llegaste: datos del partido y cuánto te preparaste física, mental y estratégicamente antes de competir.",
+  qs:[
+   {id:"q1_1", t:"date", q:"¿Cuándo jugaste?"},
+   {id:"q1_2", t:"rival", q:"¿Contra quién jugaste?"},
+   {id:"q1_3", t:"single", q:"¿Qué tipo de partido jugaste?", o:["Torneo","Interclubes","Partido amistoso","Partido de entrenamiento"], cols:1},
+   {id:"q1_4", t:"result", q:"¿Cómo terminó?", o:["Ganado","Perdido","Inconcluso"]},
+   {id:"q1_5", t:"single", q:"¿Tenías información previa sobre tu rival?", o:["Sí, ya había jugado contra él","Sí, lo había visto jugar","Tenía referencias sobre su juego","No tenía información previa"], sc:[2,2,1,0], k:"Información del rival"},
+   {id:"q1_6", t:"single", q:"¿Hiciste una entrada en calor antes del partido?", o:["Sí, física y mental","Solamente física","Solamente mental","No hice ninguna"], sc:[2,1,1,0], k:"Entrada en calor"},
+   {id:"q1_7", t:"single", q:"¿Entraste a la cancha con una idea clara de juego?", o:["Sí, tenía un patrón de juego definido","Tenía una idea general de cómo jugar","No, fui viendo qué pasaba durante el partido"], sc:[2,1,0], k:"Idea de juego"}
+  ]},
+ {n:"02", title:"Observación del rival", short:"El rival",
+  obj:"Entrenar el ojo: cómo jugaba, qué hacía bien, dónde sufría y qué situaciones lo incomodaban.",
+  qs:[
+   {id:"q2_1", t:"single", q:"¿Tu rival era diestro o zurdo?", o:["Diestro","Zurdo"], cols:1, k:"Mano"},
+   {id:"q2_2", t:"single", q:"¿Qué estilo de juego tenía?", o:["Jugador agresivo","Jugador regular y consistente de fondo","Jugador con variantes de fondo de cancha","Jugador que buscaba constantemente la red","No pude identificarlo"], k:"Estilo del rival"},
+   {id:"q2_3", t:"multi", q:"¿Cuáles eran sus mejores golpes?", o:["Derecha","Revés","Derecha invertida","Primer saque","Segundo saque","Devolución","Volea","No pude identificarlo"], cols:1, k:"Sus mejores golpes"},
+   {id:"q2_4", t:"multi", q:"¿Cuáles eran sus golpes más vulnerables?", o:["Derecha","Revés","Primer saque","Segundo saque","Devolución","Volea","No pude identificarlo"], cols:1, k:"Sus golpes vulnerables"},
+   {id:"q2_5", t:"single", q:"¿Desde qué lado de la cancha jugaba mejor?", o:["Lado par","Lado impar","Ambos lados por igual","No pude identificarlo"], cols:1, k:"Su mejor lado"},
+   {id:"q2_6", t:"multi", q:"¿Qué recursos usaba bien tu rival?", o:["Jugaba pelotas profundas y pesadas","Jugaba pelotas altas","Cambiaba alturas y ritmos","Usaba bien el slice","Usaba bien el drop","Abría la cancha con ángulos","Usaba ángulos cortos","Tomaba la pelota temprano","Hacía approach y subía a la red","Tenía buena mano y sensibilidad","No pude identificarlo"], cols:1, k:"Sus recursos"},
+   {id:"q2_7", t:"matrix", q:"¿Cómo se desplazaba dentro de la cancha?", rows:["Laterales","Hacia adelante y en diagonal","Hacia atrás"], o:["Bien","Regular","Mal","No lo observé"], k:"Sus desplazamientos"},
+   {id:"q2_8", t:"multi", q:"¿Qué tipo de pelota lo incomodaba más?", o:["Pelotas altas","Pelotas profundas y pesadas","Pelotas bajas con slice","Pelotas anguladas","Pelotas rápidas que le sacaban tiempo","Pelotas cortas y drops","Pelotas al cuerpo","Cambios de ritmo y velocidad","No pude identificarlo"], cols:1, k:"Lo que lo incomodaba"},
+   {id:"q2_9", t:"multi", q:"¿En qué situaciones se sentía más cómodo?", o:["Recibiendo pelotas rápidas","Recibiendo pelotas sin peso","Recibiendo pelotas cortas","Jugando siempre al mismo ritmo","Jugando puntos largos","Teniendo tiempo para acomodarse","Tomando la iniciativa","Defendiendo y aprovechando la velocidad del otro","No pude identificarlo"], cols:1, k:"Donde estaba cómodo"}
+  ]},
+ {n:"03", title:"Estrategia y patrones", short:"Estrategia",
+  obj:"Si usaste lo que observaste para armar una estrategia, llevar el juego a tus fortalezas y encontrar soluciones.",
+  qs:[
+   {id:"q3_1", t:"single", q:"¿Pudiste identificar un patrón de juego que incomodara a tu rival?", o:["Sí, claramente","Por momentos","No pude identificarlo"], sc:[2,1,0], k:"Patrón que lo incomodara"},
+   {id:"q3_2", t:"multi", q:"¿Qué patrones o recursos te funcionaron mejor?", o:["Jugar sobre el golpe más débil del rival","Abrir la cancha con pelotas anguladas","Jugar pelotas profundas y pesadas","Tomar la pelota temprano para sacarle tiempo","Jugar pelotas altas y profundas","Cambiar alturas y ritmos","Usar el slice","Usar el drop","Hacer approach y subir a la red","Mover al rival hacia adelante y hacia atrás","Llevar el juego hacia mi mejor golpe","No encontré un patrón claro"], cols:1, k:"Lo que te funcionó"},
+   {id:"q3_3", t:"single", q:"¿Pudiste llevar el juego hacia tus fortalezas?", o:["Sí, durante gran parte del partido","Solamente por momentos","No, terminé jugando lo que proponía el rival","No pude identificarlo"], sc:[2,1,0,null], k:"Juego hacia tus fortalezas"},
+   {id:"q3_4", t:"single", q:"Cuando tu patrón no funcionaba, ¿qué hiciste?", o:["Busqué una variante para incomodar al rival","Insistí con el mismo patrón porque era la decisión correcta","Seguí insistiendo sin encontrar una solución","Empecé a improvisar","Me quedé sin una idea clara de juego","No necesité modificar mi patrón"], sc:[2,2,0,0,0,null]},
+   {id:"q3_5", t:"single", q:"¿Pudiste sostener lo que estaba funcionando?", o:["Sí, durante gran parte del partido","Por momentos","No, cambié mi forma de jugar aunque funcionaba","No encontré algo que funcionara claramente"], sc:[2,1,0,null]},
+   {id:"q3_6", t:"multi", q:"¿Dónde estuvo puesta principalmente tu atención?", o:["En observar al rival","En identificar qué necesitaba el punto","En ejecutar mi patrón de juego","En mis golpes y mi técnica","En mis sensaciones con la pelota","En mis errores","En el resultado y el marcador","En lo que podían pensar los demás"], cols:1, k:"Tu atención"}
+  ]},
+ {n:"04", title:"Pausas y rutinas", short:"Pausas",
+  obj:"Lo que hacés cuando la pelota no está en juego: regularte, concentrarte, observar y decidir.",
+  qs:[
+   {id:"q4_1", t:"single", q:"¿Hiciste tu rutina de concentración entre puntos?", o:["Durante casi todo el partido","Por momentos","Solamente cuando me sentía mal","No la hice","Todavía no tengo una rutina definida"], sc:[2,1,1,0,0], k:"Rutina entre puntos"},
+   {id:"q4_2", t:"multi", q:"¿Qué elementos de tu rutina usaste?", o:["Dejé atrás el punto anterior","Respiré conscientemente","Relajé las tensiones de mi cuerpo","Fui a la toalla","Observé al rival","Elegí una intención para el siguiente punto","Hice mi ritual de preejecución","No utilicé ninguno"], cols:1},
+   {id:"q4_3", t:"multi", q:"¿Cómo aprovechaste los cambios de lado?", o:["Descansé y recuperé energía física","Respiré y relajé las tensiones corporales","Analicé qué estaba sucediendo en el partido","Analicé qué estaba haciendo el rival","Revisé mi patrón de juego","Pensé en posibles soluciones o variantes","Me quedé pensando en mis errores","Me quedé pensando en el resultado","No los aproveché conscientemente"], cols:1},
+   {id:"q4_4", t:"single", q:"¿Tu rutina te permitió dejar atrás el punto anterior y enfocarte en el siguiente?", o:["Sí, durante gran parte del partido","Por momentos","No, seguí arrastrando lo que había pasado","No usé mi rutina"], sc:[2,1,0,0]}
+  ]},
+ {n:"05", title:"Los momentos de error", short:"El error",
+  obj:"Qué te pasa cuando aparecen errores repetidos o malas sensaciones, y qué hacés a partir de eso. No necesitás recuperar las sensaciones para seguir compitiendo.",
+  qs:[
+   {id:"q5_1", t:"single", q:"¿Hubo un momento en que empezaste a cometer errores repetidos o dejaste de sentir bien la pelota?", o:["Sí","No"], cols:1},
+   {id:"q5_2", t:"multi", q:"¿Con qué golpes empezaste a tener malas sensaciones?", o:["Derecha o drive","Revés","Primer saque","Segundo saque","Devolución","Volea","Slice","Con varios golpes en general"], cols:1, if:a=>a.q5_1!==1},
+   {id:"q5_3", t:"multi", q:"¿Qué emociones aparecieron en esos momentos?", o:["Bronca","Frustración","Impotencia","Vergüenza","Culpa","Miedo","Ansiedad","Inseguridad","Tristeza","Ninguna en particular","No pude identificarlo"], cols:1, k:"Emociones en el error", if:a=>a.q5_1!==1, nojudge:true},
+   {id:"q5_4", t:"multi", q:"¿Cómo se manifestaron en tu cuerpo?", o:BODY, cols:1, k:"Cuerpo en el error", if:a=>a.q5_1!==1},
+   {id:"q5_5", t:"multi", q:"¿Qué pensamientos aparecieron después de esos errores?", o:["Empecé a criticarme","Pensé que estaba jugando mal","Pensé que no podía seguir fallando","Pensé que tenía que recuperar las sensaciones con la pelota","Pensé en cómo corregir técnicamente el golpe","Pensé en el resultado del partido","Pensé en lo que podían estar pensando los demás","Acepté el error y pensé en cómo resolver el siguiente punto","No pude identificarlo"], cols:1, k:"Pensamientos en el error", if:a=>a.q5_1!==1},
+   {id:"q5_6", t:"multi", q:"¿Cómo jugaste los puntos siguientes?", o:["Empecé a jugar más rápido y apresurado","Empecé a cuidar demasiado la pelota","Empecé a arriesgar más de lo necesario","Seguí pensando en la técnica de mis golpes","Perdí claridad táctica","Abandoné mi patrón de juego","Seguí jugando con una intención clara","Busqué soluciones para seguir compitiendo más allá de mis sensaciones"], cols:1, if:a=>a.q5_1!==1},
+   {id:"q5_7", t:"multi", q:"¿Qué hiciste con el golpe que no estabas sintiendo?", o:["Apliqué mi plan de emergencia","Busqué llevar el juego hacia mis fortalezas","Usé variantes para resolver la situación","Seguí insistiendo con el golpe para recuperar las sensaciones","Intenté corregir técnicamente el golpe durante el partido","Evité usarlo por miedo a seguir fallando","No supe cómo resolver la situación","No tenía un plan de emergencia definido"], cols:1, if:a=>a.q5_1!==1},
+   {id:"q5_8", t:"multi", q:"¿Usaste alguna herramienta para regular tus emociones después del error?", o:["Respiración consciente","Relajación de las tensiones corporales","Rutina de concentración","Aceptación del error","Ritual de preejecución","Elección consciente de un patrón de juego","No utilicé ninguna herramienta"], cols:1, if:a=>a.q5_1!==1},
+   {id:"q5_9", t:"single", q:"¿Pudiste recuperar la claridad para seguir compitiendo, más allá de tus sensaciones con la pelota?", o:["Sí, pude seguir compitiendo a pesar de las malas sensaciones","Por momentos","No, dependí de recuperar las buenas sensaciones para competir","No pude identificarlo"], sc:[2,1,0,null], k:"Claridad en el error", if:a=>a.q5_1!==1}
+  ]},
+ {n:"06", title:"Los momentos de presión", short:"La presión",
+  obj:"Qué emociones aparecen en los puntos importantes y desde dónde decidís. No importa solo si los ganaste: importa la calidad de tus decisiones.",
+  qs:[
+   {id:"q6_1", t:"multi", q:"¿En qué momentos sentiste más presión?", o:["Antes de empezar el partido","Durante los primeros games","Cuando iba ganando","Cuando iba perdiendo","Cuando el marcador estaba igualado","En los break points a favor","En los break points en contra","Al sacar para cerrar un set","Al sacar para cerrar el partido","Durante los tie-breaks","Cuando tuve oportunidades de ganar el partido","Cuando sentí que podía perder el partido","No sentí demasiada presión"], cols:1},
+   {id:"q6_2", t:"multi", q:"¿Qué emociones aparecieron en esos momentos?", o:["Ansiedad","Miedo a perder","Miedo a equivocarme","Miedo a no poder cerrar el partido","Miedo a decepcionar a los demás","Inseguridad","Exceso de entusiasmo","Confianza","Tranquilidad","No pude identificarlo"], cols:1, k:"Emociones en la presión"},
+   {id:"q6_3", t:"multi", q:"¿Cómo se manifestaron en tu cuerpo?", o:BODY, cols:1, k:"Cuerpo en la presión"},
+   {id:"q6_4", t:"multi", q:"¿Qué pensamientos aparecieron en los momentos de presión?", o:["Tengo que ganar este punto","No puedo equivocarme","No puedo perder este partido","Tengo que cerrar el partido cuanto antes","No quiero que el rival me alcance","Tengo que cuidar la pelota","Tengo que arriesgar para terminar el punto","Pensé en ejecutar mi patrón de juego","Pensé en qué era lo que más incomodaba al rival","No pude identificarlo"], cols:1, k:"Pensamientos en la presión"},
+   {id:"q6_5", t:"multi", q:"¿Cómo jugaste los puntos importantes?", o:["Sostuve mi patrón de juego","Busqué lo que más incomodaba al rival","Llevé el juego hacia mis fortalezas","Jugué a cuidar la pelota por miedo a equivocarme","Dejé de tomar la iniciativa","Arriesgué más de lo necesario por ansiedad","Me apresuré para terminar el punto","Abandoné lo que estaba funcionando","Me quedé sin una idea clara de juego"], cols:1},
+   {id:"q6_6", t:"single", q:"¿Desde dónde tomaste principalmente tus decisiones en los puntos importantes?", o:["Desde la probabilidad: mi patrón de juego y lo que más incomodaba al rival","Desde el miedo a equivocarme o perder","Desde la ansiedad por terminar el punto","Desde mis sensaciones con la pelota","Desde la necesidad de controlar el resultado","No tomé decisiones conscientes","No pude identificarlo"], sc:[2,0,0,0,0,0,null], k:"Desde dónde decidiste"},
+   {id:"q6_7", t:"multi", q:"¿Usaste alguna herramienta para regular tus emociones en la presión?", o:["Respiración consciente","Relajación de las tensiones corporales","Rutina de concentración entre puntos","Ritual de preejecución","Aceptación de las emociones y sensaciones corporales","Elección consciente de un patrón de juego","No utilicé ninguna herramienta"], cols:1},
+   {id:"q6_8", t:"single", q:"Más allá de si ganaste o perdiste los puntos importantes, ¿tomaste buenas decisiones?", o:["Sí, en la mayoría de los puntos importantes","Solamente en algunos puntos","No, mis decisiones estuvieron condicionadas por mis emociones","No pude identificarlo"], sc:[2,1,0,null], k:"Calidad de tus decisiones"},
+   {id:"q6_9", t:"single", q:"¿Pudiste competir con claridad a pesar de sentir presión?", o:["Sí, sentí presión y seguí decidiendo con claridad","Por momentos","No, la presión condicionó mi forma de jugar","No pude identificarlo"], sc:[2,1,0,null], k:"Claridad en la presión"}
+  ]}
+];
+// pantallas planas
+// versión rápida: preguntas que entran (la fecha va en la misma pantalla del rival)
+const SHORT = ["q1_2","q1_4","q1_7","q2_2","q2_4","q2_8","q3_1","q4_1","q5_1","q5_3","q5_7","q5_9","q6_2","q6_3","q6_4","q6_5","q6_6","q6_8"];
+const MODE_NAME = {corta:"Rápido", completa:"Completo"};
+function buildScreens(mode){
+  const out = [];
+  SECTIONS.forEach((s,si)=>{
+    if(mode==="completa") out.push({kind:"cover", si});
+    s.qs.forEach(q=>{ if(mode==="completa" || SHORT.includes(q.id)) out.push({kind:"q", si, q}); });
+    if(mode==="completa") out.push({kind:"note", si, q:{id:"nota"+(si+1), t:"note"}});
+  });
+  if(mode==="corta") out.push({kind:"note", si:SECTIONS.length-1, q:{id:"nota", t:"note"}});
+  return out;
+}
+let SCREENS = buildScreens("completa");
+const QBY = {}; SECTIONS.forEach(s=>s.qs.forEach(q=>QBY[q.id]=q));
+
+/* ===================== ESTADO ===================== */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const load = (k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save = (k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const uid = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today = ()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const normName = s=>String(s||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
+const fmtDate = iso=>{if(!iso)return"";const [y,m,d]=iso.split("-");return `${+d}/${+m}/${y.slice(2)}`};
+if(!localStorage.getItem(LS.id)) save(LS.id, uid());
+const USER = load(LS.id,"");
+
+let st = null; // {id, a:{}, i, prefilled}
+function newState(mode){return {id:uid(), mode:mode||"completa", a:{q1_1:today()}, i:0, started:new Date().toISOString(), prefilled:null}}
+const visible = sc=>!(sc.q && sc.q.if && !sc.q.if(st.a));
+
+/* ===================== LANDING ===================== */
+$("#blocks").innerHTML = SECTIONS.map(s=>{
+  const n = s.qs.length;
+  return `<div class="blk rv"><div class="num">${s.n}</div><h3>${s.title}</h3><p>${s.obj}</p><small>${n} preguntas · ${s.qs.filter(q=>SHORT.includes(q.id)).length+(s.n==="01"?1:0)} en el rápido${s.n==="05"?" · solo si hubo errores repetidos":""}</small></div>`;
+}).join("");
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+$$(".rv").forEach(el=>io.observe(el));
+
+// cadena animada
+(function(){
+  const links = $$("#chain .link"), ball = $("#chain-ball"); let k=0, timer=null;
+  const step = ()=>{
+    links.forEach((l,i)=>l.classList.toggle("on", i<=k));
+    const d = links[k].querySelector(".dot"), r = $("#chain").getBoundingClientRect(), b = d.getBoundingClientRect();
+    ball.style.left = (b.left - r.left + b.width/2 - 20)+"px";
+  };
+  // 0..5 enciende eslabones, 6..7 pausa con todo encendido, 8 apaga
+  const tick = ()=>{ const N=links.length; if(k<N) step(); else if(k===N+2) links.forEach(l=>l.classList.remove("on")); k=(k+1)%(N+3); };
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting && !timer){ if(matchMedia("(prefers-reduced-motion:reduce)").matches){links.forEach(l=>l.classList.add("on"));return} timer=setInterval(tick,900); tick(); }
+    else if(!e.isIntersecting && timer){ clearInterval(timer); timer=null; }
+  }),{threshold:.35}).observe($("#chain"));
+})();
+
+function refreshLanding(){
+  const d = load(LS.draft,null);
+  $("#resume").classList.toggle("on", !!(d && d.i>1));
+  const ms = load(LS.matches,[]);
+  $("#historial").classList.toggle("on", ms.length>0);
+  $("#hist").innerHTML = ms.slice().reverse().map(m=>{
+    const res = QBY.q1_4.o[m.a.q1_4] ?? "";
+    const dec = m.a.q6_8!=null ? ["buenas en la mayoría","buenas en algunos puntos","condicionadas por la emoción","sin identificar"][m.a.q6_8] : "";
+    return `<button class="hrow" data-open="${m.id}"><span class="d">${fmtDate(m.a.q1_1)}</span><span class="r">vs ${esc(m.a.q1_2||"Rival")}<small>${MODE_NAME[m.mode||"completa"]} · ${res}${m.a.score?" · "+esc(m.a.score):""}${dec?" · Decisiones "+dec:""}</small></span><span class="go">Ver →</span></button>`;
+  }).join("");
+}
+refreshLanding();
+document.addEventListener("click",e=>{
+  const sb = e.target.closest("[data-start]"); if(sb) startRun(false, sb.dataset.start||"completa");
+  if(e.target.closest("[data-resume]")) startRun(true);
+  const o = e.target.closest("[data-open]");
+  if(o){ const m = load(LS.matches,[]).find(x=>x.id===o.dataset.open); if(m) showSummary(m,false); }
+});
+
+/* ===================== RUNNER ===================== */
+const R = {el:$("#runner"), inner:$("#r-in"), body:$("#r-body"), next:$("#r-next"), back:$("#r-back"), hint:$("#r-hint"), foot:$("#r-foot")};
+// ticks de bloque en la pista (según la versión)
+function drawTicks(){
+  const tr=$("#track"); $$(".tk",tr).forEach(t=>t.remove());
+  const qs = SCREENS.filter(s=>s.kind==="q"); let last=0;
+  qs.forEach((s,i)=>{ if(s.si!==last){ last=s.si; const t=document.createElement("i"); t.className="tk"; t.style.left=`calc(12px + (100% - 24px) * ${i/qs.length})`; tr.appendChild(t); } });
+}
+
+function startRun(resume, mode){
+  const d = load(LS.draft,null);
+  st = (resume && d) ? d : newState(mode);
+  if(!st.mode) st.mode = "completa";
+  SCREENS = buildScreens(st.mode);
+  st.i = Math.min(st.i, SCREENS.length-1);
+  drawTicks();
+  document.body.classList.add("locked");
+  R.el.classList.add("on");
+  render(false);
+}
+function closeRun(){
+  R.el.classList.remove("on"); document.body.classList.remove("locked");
+  refreshLanding();
+}
+$("#r-close").onclick = ()=>{ persist(); closeRun(); toast("Guardamos tu avance. Podés retomarlo cuando quieras."); };
+R.back.onclick = ()=>go(-1);
+R.next.onclick = ()=>go(1);
+function persist(){ save(LS.draft, st); }
+
+function go(dir){
+  let i = st.i + dir;
+  while(i>=0 && i<SCREENS.length && !visible(SCREENS[i])) i+=dir;
+  if(i<0) return;
+  if(i>=SCREENS.length){ finish(); return; }
+  if(dir>0) onLeave(SCREENS[st.i]);
+  st.i = i; persist(); render(dir<0);
+}
+function onLeave(sc){
+  // al elegir un rival guardado, precargar bloque 2
+  if(sc.q && sc.q.id==="q1_2"){
+    const rv = load(LS.rivals,{})[normName(st.a.q1_2)];
+    if(rv && st.prefilled!==normName(st.a.q1_2)){
+      Object.entries(rv.obs||{}).forEach(([k,v])=>{ st.a[k] = JSON.parse(JSON.stringify(v)); });
+      st.prefilled = normName(st.a.q1_2);
+    }
+  }
+}
+
+function progress(){
+  const qsAll = SCREENS.filter(s=>s.kind==="q");
+  const vis = qsAll.filter(visible);
+  const pos = SCREENS.slice(0, st.i+1).filter(s=>s.kind==="q" && visible(s)).length;
+  // posición en pista según índice "total" (incluye ocultas para que los ticks coincidan)
+  const posAll = SCREENS.slice(0, st.i+1).filter(s=>s.kind==="q").length;
+  return {pos, total:vis.length, frac: Math.min(1,posAll/qsAll.length)};
+}
+
+function render(back){
+  const sc = SCREENS[st.i], s = SECTIONS[sc.si], p = progress();
+  $("#r-sec").textContent = (st.mode==="corta" && sc.kind==="note") ? `${MODE_NAME[st.mode]} · Cierre` : `${st.mode==="corta"?"Rápido · ":""}Bloque ${s.n} · ${s.short}`;
+  $("#r-count").textContent = sc.kind==="q" ? `Pregunta ${p.pos} de ${p.total}` : (sc.kind==="cover" ? "Nuevo bloque" : "Nota opcional");
+  $("#r-fill").style.width = `calc((100% - 24px) * ${p.frac})`;
+  const ball = $("#r-ball"); ball.style.left = `calc(12px + (100% - 24px) * ${p.frac})`; ball.style.transform = `rotate(${p.frac*900}deg)`;
+  R.back.disabled = st.i===0;
+  R.hint.textContent = "";
+  R.next.innerHTML = "Seguir <span>→</span>";
+  R.foot.style.display = "";
+  const wrap = document.createElement("div"); wrap.className = "scr"+(back?" back":"");
+  if(sc.kind==="cover") renderCover(wrap, sc, s);
+  else if(sc.kind==="note") renderNote(wrap, sc, s);
+  else renderQ(wrap, sc.q, s);
+  R.inner.innerHTML = ""; R.inner.appendChild(wrap);
+  R.body.scrollTop = 0;
+  validate();
+}
+
+function renderCover(w, sc, s){
+  const isLast = false;
+  const pre = (sc.si===1 && st.prefilled) ? `<div class="banner">Ya tenías una ficha de <b>${esc(st.a.q1_2)}</b>. Cargamos lo que observaste la última vez: confirmalo o corregilo.</div>` : "";
+  const skip = (sc.si===4) ? "" : "";
+  w.innerHTML = `<div class="cover clay"><div class="lines"><i></i><i></i></div><div class="ci">
+    <div class="big">${s.n}</div><h2>${s.title}</h2><p>${s.obj}</p>
+    <div class="meta">${s.qs.length} preguntas</div>${pre}
+    <div class="acts"><button class="btn dark" data-go>${sc.si===0?"Arrancar":"Seguir"} <span>→</span></button></div></div></div>`;
+  R.foot.style.display = "none";
+  $("[data-go]",w).onclick = ()=>go(1);
+  if(sc.si>0){ const b=document.createElement("button"); b.className="btn ghost"; b.textContent="← Atrás"; b.onclick=()=>go(-1); $(".acts",w).appendChild(b); }
+  else { const b=document.createElement("button"); b.className="btn ghost"; b.textContent="Salir"; b.onclick=()=>$("#r-close").click(); $(".acts",w).appendChild(b); }
+}
+
+function renderNote(w, sc, s){
+  const id = sc.q.id;
+  w.innerHTML = `<div class="qn">${st.mode==="corta"?"Opcional":`Bloque ${s.n} · Opcional`}</div><h3 class="qt">${st.mode==="corta"?"¿Algo más que quieras anotar del partido?":"¿Algo más que quieras anotar?"}</h3>
+    <p class="qh">Una situación puntual, algo que te diste cuenta, algo para charlar con Santiago. Si no, seguí.</p>
+    <textarea class="inp" id="note" placeholder="Escribí acá (opcional)">${esc(st.a[id]||"")}</textarea>`;
+  const ta = $("#note",w); ta.oninput = ()=>{ st.a[id]=ta.value; persist(); validate(); };
+  R.hint.textContent = "Podés dejarlo vacío";
+  if(sc.si===SECTIONS.length-1) R.next.innerHTML = "Ver mi partido <span>→</span>";
+}
+
+function optBtn(label, sel, multi){
+  const isN = EXCL.test(label) || NPI.test(label);
+  return `<button class="opt${multi?" multi":""}${sel?" sel":""}${isN?" npi-o":""}" data-l="${esc(label)}"><span class="mk"></span><span>${esc(label)}</span></button>`;
+}
+
+function renderQ(w, q, s){
+  const num = `${SECTIONS.indexOf(s)+1}.${s.qs.indexOf(q)+1}`;
+  let h = `<div class="qn">${num}</div><h3 class="qt">${esc(q.q)}</h3>`;
+  const a = st.a;
+  if(q.t==="single"||q.t==="multi"){
+    h += `<p class="qh">${q.t==="multi"?"Podés marcar varias":"Elegí una"}${q.nojudge?" · Ninguna emoción está mal: importa qué hacés con ella":""}</p>`;
+    h += `<div class="opts${q.cols?" cols":""}">` + q.o.map((o,i)=>optBtn(o, q.t==="multi" ? (a[q.id]||[]).includes(i) : a[q.id]===i, q.t==="multi")).join("") + `</div>`;
+    w.innerHTML = h;
+    $$(".opt",w).forEach((b,i)=>b.onclick=()=>{
+      if(q.t==="single"){
+        a[q.id]=i; $$(".opt",w).forEach((x,j)=>x.classList.toggle("sel",j===i)); persist(); validate();
+        clearTimeout(R.auto); R.auto=setTimeout(()=>{ if(SCREENS[st.i].q===q) go(1); }, 380);
+      } else {
+        let cur = a[q.id]||[];
+        if(cur.includes(i)) cur = cur.filter(x=>x!==i);
+        else { if(EXCL.test(q.o[i])) cur=[i]; else cur = cur.filter(x=>!EXCL.test(q.o[x])).concat(i); }
+        a[q.id]=cur; $$(".opt",w).forEach((x,j)=>x.classList.toggle("sel",cur.includes(j))); persist(); validate();
+      }
+    });
+    if(q.t==="single") R.hint.textContent = "Tocá una opción";
+  }
+  else if(q.t==="date"){
+    h += `<p class="qh">Si fue hoy, ya está cargado.</p><label class="field"><input type="date" class="inp" id="f-date" max="${today()}" value="${esc(a.q1_1||today())}"></label>`;
+    w.innerHTML = h;
+    $("#f-date",w).onchange = e=>{ a.q1_1=e.target.value; persist(); validate(); };
+  }
+  else if(q.t==="rival"){
+    const rivals = Object.values(load(LS.rivals,{})).sort((x,y)=>(y.updated||"").localeCompare(x.updated||""));
+    h += `<p class="qh">Si ya lo cargaste antes, elegilo y traemos su ficha.</p>
+      <label class="field"><input class="inp" id="f-rival" autocomplete="off" placeholder="Nombre del rival" value="${esc(a.q1_2||"")}"></label>
+      ${st.mode==="corta"?`<label class="field" style="margin-top:22px;max-width:260px"><span>Fecha del partido</span><input type="date" class="inp" id="f-date" max="${today()}" value="${esc(a.q1_1||today())}"></label>`:""}
+      ${rivals.length?`<div class="rivals">${rivals.map(r=>`<button class="pill" data-r="${esc(r.nombre)}">${esc(r.nombre)} <small>${r.partidos} ${r.partidos>1?"partidos":"partido"}</small></button>`).join("")}</div>`:""}`;
+    w.innerHTML = h;
+    const inp = $("#f-rival",w);
+    const mark = ()=>$$(".rivals .pill",w).forEach(p=>p.classList.toggle("sel", normName(p.dataset.r)===normName(inp.value)));
+    inp.oninput = ()=>{ a.q1_2=inp.value; persist(); mark(); validate(); };
+    inp.onkeydown = e=>{ if(e.key==="Enter" && !R.next.disabled) go(1); };
+    $$(".rivals .pill",w).forEach(p=>p.onclick=()=>{ inp.value=p.dataset.r; inp.oninput(); });
+    const fd = $("#f-date",w); if(fd) fd.onchange = e=>{ a.q1_1 = e.target.value || today(); persist(); };
+    mark();
+    if(!a.q1_2 && matchMedia("(pointer:fine)").matches) setTimeout(()=>inp.focus(),300);
+  }
+  else if(q.t==="result"){
+    const sets = a.sets || [["",""],["",""],["",""]];
+    h += `<div class="opts cols" style="grid-template-columns:repeat(3,1fr)">` + q.o.map((o,i)=>optBtn(o, a.q1_4===i, false)).join("") + `</div>
+      <div class="sets"><div class="hd"><span></span><span style="text-align:center">Vos</span><span style="text-align:center">Rival</span></div>
+      ${[0,1,2].map(k=>`<div class="set"><b>Set ${k+1}</b><input class="inp" inputmode="numeric" maxlength="2" data-s="${k}" data-p="0" value="${esc(sets[k][0])}"><input class="inp" inputmode="numeric" maxlength="2" data-s="${k}" data-p="1" value="${esc(sets[k][1])}"></div>`).join("")}</div>
+      <p class="qh" style="margin-top:12px">El marcador es opcional. Si hubo tie-break o súper tie-break, anotá solo los games.</p>`;
+    w.innerHTML = h;
+    $$(".opt",w).forEach((b,i)=>b.onclick=()=>{ a.q1_4=i; $$(".opt",w).forEach((x,j)=>x.classList.toggle("sel",j===i)); persist(); validate(); });
+    $$(".set input",w).forEach(inp=>inp.oninput=()=>{
+      inp.value = inp.value.replace(/\D/g,"");
+      sets[inp.dataset.s][inp.dataset.p] = inp.value; a.sets = sets;
+      a.score = sets.filter(x=>x[0]!==""||x[1]!=="").map(x=>`${x[0]||0}-${x[1]||0}`).join(" ");
+      persist();
+    });
+  }
+  else if(q.t==="matrix"){
+    const cur = a[q.id] || [null,null,null];
+    h += `<p class="qh">Evaluá cada desplazamiento por separado.</p><div class="mx">` + q.rows.map((r,ri)=>`<div><h4>${r}</h4><div class="pills">${q.o.map((o,oi)=>`<button class="pill${cur[ri]===oi?" sel":""}${NPI.test(o)?" npi-o":""}" data-r="${ri}" data-o="${oi}">${o}</button>`).join("")}</div></div>`).join("") + `</div>`;
+    w.innerHTML = h;
+    $$(".pill",w).forEach(p=>p.onclick=()=>{
+      const ri=+p.dataset.r, oi=+p.dataset.o; cur[ri]=oi; a[q.id]=cur;
+      $$(`.pill[data-r="${ri}"]`,w).forEach(x=>x.classList.toggle("sel",+x.dataset.o===oi)); persist(); validate();
+    });
+  }
+}
+
+function validate(){
+  const sc = SCREENS[st.i]; if(!sc || sc.kind!=="q"){ R.next.disabled=false; return; }
+  const q = sc.q, v = st.a[q.id]; let ok=false;
+  if(q.t==="single"||q.t==="result") ok = v!=null;
+  else if(q.t==="multi") ok = Array.isArray(v) && v.length>0;
+  else if(q.t==="date") ok = !!v;
+  else if(q.t==="rival") ok = !!(v && v.trim());
+  else if(q.t==="matrix") ok = Array.isArray(v) && v.every(x=>x!=null);
+  R.next.disabled = !ok;
+  if(q.t==="multi") R.hint.textContent = ok ? `${v.length} marcada${v.length>1?"s":""}` : "Marcá al menos una";
+}
+document.addEventListener("keydown",e=>{
+  if(!R.el.classList.contains("on") || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(e.key==="Enter" && !R.next.disabled && R.foot.style.display!=="none") go(1);
+  if(e.key==="Enter" && R.foot.style.display==="none") go(1);
+  if(e.key==="Escape") $("#r-close").click();
+  const n = parseInt(e.key,10); const sc=SCREENS[st.i];
+  if(n>0 && sc.kind==="q" && /single|multi/.test(sc.q.t)){ const b=$$(".opt",R.inner)[n-1]; if(b) b.click(); }
+});
+
+/* ===================== FIN ===================== */
+function finish(){
+  const m = {id:st.id, mode:st.mode||"completa", a:st.a, done:new Date().toISOString(), started:st.started};
+  const ms = load(LS.matches,[]).filter(x=>x.id!==m.id); ms.push(m); save(LS.matches, ms.slice(-60));
+  // guardar ficha del rival
+  const key = normName(st.a.q1_2);
+  if(key){
+    const rivals = load(LS.rivals,{}); const prev = rivals[key];
+    const obs = {...(prev?.obs||{})}; SECTIONS[1].qs.forEach(q=>{ if(st.a[q.id]!=null) obs[q.id]=st.a[q.id]; });
+    const ids = new Set([...(prev?.ids||[]), m.id]);
+    rivals[key] = {nombre:st.a.q1_2.trim(), obs, updated:new Date().toISOString(), ids:[...ids], partidos:ids.size};
+    save(LS.rivals, rivals);
+  }
+  localStorage.removeItem(LS.draft);
+  send(m, null);
+  R.el.classList.remove("on");
+  showSummary(m, true);
+}
+
+/* ===================== ANÁLISIS ===================== */
+const opt = (id,a)=>{const q=QBY[id],v=a[id]; if(v==null) return null; return Array.isArray(v)? v.map(i=>q.o[i]) : q.o[v];};
+const scoreOf = (id,a)=>{const q=QBY[id]; return (a[id]==null||!q.sc)? null : q.sc[a[id]];};
+const avg = arr=>{const v=arr.filter(x=>x!=null); return v.length? v.reduce((s,x)=>s+x,0)/v.length : null;};
+const level = x=> x==null? "na" : x>=1.5? 2 : x>=.75? 1 : 0;
+const LV = {2:"Sólido", 1:"Por momentos", 0:"Para trabajar", na:"Sin dato"};
+
+function analyze(a){
+  const errors = a.q5_1===0;
+  // lectura del rival: proporción de respuestas observadas
+  let seen=0, tot=0;
+  SECTIONS[1].qs.forEach(q=>{
+    if(q.id==="q2_1") return;
+    const v=a[q.id]; if(v==null) return;
+    if(q.t==="matrix"){ v.forEach(x=>{tot++; if(!NPI.test(q.o[x])) seen++;}); }
+    else { tot++; const labels = Array.isArray(v)? v.map(i=>q.o[i]) : [q.o[v]]; if(!labels.some(l=>NPI.test(l))) seen++; }
+  });
+  const read = tot? (seen/tot)*2 : null;
+  const map = [
+    {t:"Preparación", v:avg([scoreOf("q1_5",a),scoreOf("q1_6",a),scoreOf("q1_7",a)])},
+    {t:"Lectura del rival", v:read},
+    {t:"Estrategia", v:avg([scoreOf("q3_1",a),scoreOf("q3_3",a),scoreOf("q3_4",a),scoreOf("q3_5",a)])},
+    {t:"Pausas y rutinas", v:avg([scoreOf("q4_1",a),scoreOf("q4_4",a)])},
+    {t:"Claridad en el error", v: errors? scoreOf("q5_9",a) : null, na: errors? null : "No hubo rachas de error"},
+    {t:"Claridad en la presión", v:avg([scoreOf("q6_9",a),scoreOf("q6_6",a)])}
+  ];
+  // puntos ciegos
+  const blind = [];
+  SECTIONS.forEach(s=>s.qs.forEach(q=>{
+    if(q.if && !q.if(a)) return; const v=a[q.id]; if(v==null || !q.o) return;
+    if(q.t==="matrix"){ v.forEach((x,ri)=>{ if(NPI.test(q.o[x])) blind.push(`Desplazamiento ${q.rows[ri].toLowerCase()}`); }); return; }
+    const labels = Array.isArray(v)? v.map(i=>q.o[i]) : [q.o[v]];
+    if(labels.some(l=>/^No pude identificarlo/.test(l))) blind.push(q.k || q.q.replace(/[¿?]/g,""));
+  }));
+  // focos para el próximo partido
+  const F = [];
+  const has = (id,txt)=>{const v=opt(id,a); return v && (Array.isArray(v)? v.some(x=>x.startsWith(txt)) : v.startsWith(txt));};
+  if(a.q1_7===2) F.push({t:"Entrá con un plan", p:"Fuiste viendo qué pasaba. Sin una idea previa, cada punto se decide de cero y la presión decide por vos.", d:"Antes de entrar, elegí un patrón simple: a qué golpe del rival vas a jugar y con qué recurso tuyo."});
+  if(a.q1_6===3) F.push({t:"Calentá cuerpo y cabeza", p:"Entraste sin entrada en calor. Los primeros games terminan siendo tu calentamiento.", d:"10 minutos físicos + 2 minutos de respiración y repasar tu idea de juego."});
+  if(a.q3_1===2 || has("q3_2","No encontré")) F.push({t:"Buscá el patrón", p:"No apareció un patrón que incomodara al rival. Lo que observaste en el bloque 2 es tu materia prima.", d:"Probá un recurso durante 3 games seguidos y mirá cómo responde antes de cambiarlo."});
+  if([2,3,4].includes(a.q3_4)) F.push({t:"Armá tu plan B", p:"Cuando el plan A no funcionaba, te quedaste sin respuesta. Eso se prepara antes, no en el partido.", d:"Llevá anotada una variante concreta (altura, slice, subir a la red) para cuando el patrón no entre."});
+  if([3,4].includes(a.q4_1)) F.push({t:"Usá las pausas", p:"Entre punto y punto hay más tiempo que jugando. Hoy esas pausas no trabajaron para vos.", d:"Rutina mínima: soltar el punto, una respiración larga, elegir la intención del siguiente."});
+  if(a.q5_1===0 && (has("q5_7","No tenía un plan") || has("q5_7","No supe") || has("q5_7","Seguí insistiendo"))) F.push({t:"Plan de emergencia", p:"Cuando un golpe no entra, no hace falta recuperarlo para seguir compitiendo. Hace falta saber qué hacer sin él.", d:"Definí qué hacés si se te va ese golpe: dónde lo jugás, con qué margen, o cómo lo evitás."});
+  if([1,2,4].includes(a.q6_6)) F.push({t:"Decidí desde la probabilidad", p:"En los puntos importantes decidiste más desde la emoción que desde lo que sabías del rival. Sentirla es normal; decidir desde ahí no es obligatorio.", d:"En el próximo punto importante, preguntate: ¿qué es lo que más le incomoda? Y jugá eso."});
+  if(has("q3_6","En mis errores")||has("q3_6","En el resultado")||has("q3_6","En lo que podían")) F.push({t:"Mové la atención", p:"Parte de tu atención estuvo en errores, marcador o miradas ajenas. Eso no se controla; el rival y el punto, sí.", d:"Entre puntos, una sola pregunta: ¿qué necesita este punto?"});
+  const worked = (opt("q3_2",a)||[]).filter(x=>!NPI.test(x));
+  if(F.length<3 && worked.length) F.push({t:"Sostené lo que funcionó", p:`Te funcionó: ${worked.slice(0,2).join(" y ").toLowerCase()}. Eso es información para la próxima.`, d:"Arrancá el próximo partido probando primero lo que ya te funcionó."});
+  if(F.length<3 && blind.length) F.push({t:"Observá a propósito", p:"Hay aspectos que todavía no estás mirando. Es normal: la observación se entrena.", d:`Elegí uno: ${blind[0].toLowerCase()}. Mirá solo eso durante el primer set.`});
+  if(F.length<3) F.push({t:"Repetí el registro", p:"La autoobservación rinde por repetición: cada partido registrado afina lo que ves en el siguiente.", d:"Registrá tu próximo partido el mismo día, con todo fresco."});
+  return {map, blind, focus:F.slice(0,3), errors};
+}
+
+/* ===================== RESUMEN ===================== */
+function chips(list, empty){
+  const l = (list||[]).filter(Boolean);
+  if(!l.length) return `<div class="chips"><span class="mut">${empty||"—"}</span></div>`;
+  return `<div class="chips">${l.map(x=>`<span class="${NPI.test(x)?"mut":""}">${esc(x)}</span>`).join("")}</div>`;
+}
+function chainRows(a, mode){
+  const asArr = v=> v==null? [] : Array.isArray(v)? v : [v];
+  const observed = [];
+  const est = opt("q2_2",a); if(est && !NPI.test(est)) observed.push(est);
+  (opt("q2_8",a)||[]).filter(x=>!NPI.test(x)).slice(0,3).forEach(x=>observed.push("Le incomodaban: "+x.toLowerCase()));
+  if(!observed.length) observed.push("No pude identificarlo");
+  const rows = mode==="error" ? [
+    ["Qué observé","del rival", observed],
+    ["Qué pensé","tras el error", asArr(opt("q5_5",a))],
+    ["Qué sentí","", asArr(opt("q5_3",a))],
+    ["En el cuerpo","", asArr(opt("q5_4",a))],
+    ["Qué decidí","con el golpe", asArr(opt("q5_7",a))],
+    ["Cómo actué","puntos siguientes", asArr(opt("q5_6",a))]
+  ] : [
+    ["Qué observé","del rival", observed],
+    ["Qué pensé","bajo presión", asArr(opt("q6_4",a))],
+    ["Qué sentí","", asArr(opt("q6_2",a))],
+    ["En el cuerpo","", asArr(opt("q6_3",a))],
+    ["Qué decidí","desde dónde", asArr(opt("q6_6",a))],
+    ["Cómo actué","puntos importantes", asArr(opt("q6_5",a))]
+  ];
+  return rows.filter(r=>r[2].length).map(r=>`<div class="crow"><b>${r[0]}${r[1]?`<small>${r[1]}</small>`:""}</b>${chips(r[2])}</div>`).join("");
+}
+
+function verdictText(a){
+  const r = a.q1_4, d = a.q6_8;
+  if(d==null || d===3) return "No pudiste identificar la calidad de tus decisiones en los puntos importantes. Es la primera cosa a mirar la próxima: en cada punto importante, preguntate desde dónde estás decidiendo.";
+  if(r===0 && d===0) return "Ganaste y sabés por qué: decidiste bien en los momentos importantes. Eso es lo que se repite.";
+  if(r===0 && d===1) return "Ganaste, pero solo algunas decisiones importantes fueron claras. El resultado puede tapar cosas: revisalas antes del próximo partido.";
+  if(r===0 && d===2) return "Ganaste, aunque las emociones condicionaron tus decisiones. No es para restarle valor al triunfo: es información para que la próxima no dependa de la suerte.";
+  if(r===1 && d===0) return "Perdiste tomando buenas decisiones. Ese es el camino: el resultado llega después de las decisiones, no antes.";
+  if(r===1 && d===1) return "Perdiste, y algunas decisiones importantes fueron claras. Ahí hay una base: mirá qué cambió en las otras.";
+  if(r===1 && d===2) return "Las emociones condicionaron tus decisiones en los momentos importantes. No es un juicio: es exactamente lo que se entrena. Mirá la cadena de abajo.";
+  return "El partido quedó inconcluso, pero las decisiones que tomaste igual cuentan. Quedate con eso.";
+}
+
+function rivalCard(a){
+  const name = a.q1_2||"Rival";
+  const g = id=>(opt(id,a)||[]); const one = id=>opt(id,a);
+  const clean = l=>(Array.isArray(l)?l:[l]).filter(x=>x && !NPI.test(x));
+  const tags = clean([one("q2_1"), one("q2_2"), one("q2_5")!=null && !NPI.test(one("q2_5")) ? "Mejor desde el "+one("q2_5").toLowerCase() : null]);
+  const line = (l,e)=>{const c=clean(l); return c.length? esc(c.join(", ")) : `<span style="opacity:.7">${e}</span>`;};
+  const inc = clean(g("q2_8")), vul = clean(g("q2_4"));
+  const plan = (vul.length && inc.length) ? `Para la revancha: su golpe más vulnerable es ${vul[0].toLowerCase()} y le incomodan ${inc[0].toLowerCase()}. Armá tu patrón con eso.`
+    : vul.length ? `Para la revancha: su golpe más vulnerable es ${vul[0].toLowerCase()}. Llevá el juego ahí.`
+    : inc.length ? `Para la revancha: le incomodan ${inc[0].toLowerCase()}. Armá tu patrón con eso.`
+    : "La próxima vez que lo enfrentes, poné el ojo en qué pelota lo incomoda.";
+  return `<div class="rival clay"><div class="lines"><i></i></div>
+    <span class="kick" style="opacity:.8;display:block;margin-bottom:10px">Ficha guardada</span><h3>${esc(name)}</h3>
+    <div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    <div class="rgrid">${[["q2_3","Mejores golpes"],["q2_4","Golpes vulnerables"],["q2_8","Lo incomodaba"],["q2_9","Cómodo cuando"]].filter(([id])=>a[id]!=null).map(([id,t])=>`<div><b>${t}</b><p>${line(g(id),"Sin identificar")}</p></div>`).join("")}</div>
+    <p style="margin-top:16px;font-weight:700">${esc(plan)}</p></div>`;
+}
+
+let currentMatch = null;
+function showSummary(m, fresh){
+  currentMatch = m; const a = m.a; const an = analyze(a);
+  const res = QBY.q1_4.o[a.q1_4] ?? "—";
+  const dec = a.q6_8!=null ? ["Buenas en la mayoría","Buenas en algunos puntos","Condicionadas por la emoción","Sin identificar"][a.q6_8] : "—";
+  const tipo = opt("q1_3",a)||"";
+  const el = $("#resumen");
+  el.innerHTML = `
+  <header class="rs-hero clay"><div class="lines"><i></i><i></i></div>
+    <div class="top" style="max-width:var(--max);margin:0 auto"><img src="img/cancha-cero-logo-blanco.webp" alt="Cancha Cero"><button class="r-ico rs-x" id="rs-close" aria-label="Cerrar">✕</button></div>
+    <div class="rs-hi">
+      <span class="sticker">${fresh?(m.mode==="corta"?"Registro rápido listo":"Registro completo"):"Tu registro · "+MODE_NAME[m.mode||"completa"]}</span>
+      <h1>Tu partido vs ${esc(a.q1_2||"rival")}</h1>
+      <div class="sub">${[fmtDate(a.q1_1), esc(tipo), esc(res)+(a.score?" "+esc(a.score):"")].filter(Boolean).join(" · ")}</div>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="rs-sec">
+      <h2>Resultado <span class="o">≠</span> decisiones</h2>
+      <p class="lead">Separar las dos cosas es la base de la metodología. El marcador no lo elegís; tus decisiones, sí.</p>
+      <div class="vs"><div class="card"><span class="kick">El marcador</span><div class="val">${esc(res)}</div><small>${a.score?esc(a.score):"Sin marcador cargado"}</small></div>
+        <div class="neq">≠</div>
+        <div class="card dec"><span class="kick">Tus decisiones</span><div class="val">${dec}</div><small>En los puntos importantes</small></div></div>
+      <div class="verdict">${verdictText(a)}</div>
+    </section>
+
+    <section class="rs-sec">
+      <h2>Tu <span class="o">cadena</span></h2>
+      <p class="lead">Qué observaste, qué pensaste, qué sentiste, cómo lo vivió tu cuerpo, qué decidiste y cómo actuaste.</p>
+      <div class="tabs" role="tablist"><button aria-pressed="true" data-mode="presion">En la presión</button><button aria-pressed="false" data-mode="error" ${an.errors?"":"disabled title='No marcaste rachas de error'"}>En el error</button></div>
+      <div id="chainrows">${chainRows(a,"presion")}</div>
+    </section>
+
+    <section class="rs-sec">
+      <h2>Mapa del <span class="o">partido</span></h2>
+      <p class="lead">Una lectura rápida de cada bloque según lo que respondiste. No es una nota: es dónde poner el foco.</p>
+      <div class="map">${an.map.map(x=>{const l=level(x.v);return `<div class="mcell" data-l="${l}"><h3>${x.t}</h3><div class="meter"><i></i><i></i><i></i></div><span class="lv">${x.na && l==="na"?x.na:LV[l]}</span></div>`}).join("")}</div>
+    </section>
+
+    ${an.blind.length?`<section class="rs-sec"><div class="blind"><div class="n">${an.blind.length}</div><h2 style="color:#fff;font:400 clamp(36px,7vw,56px)/.9 'Bebas Neue'">Puntos ciegos</h2>
+      <p>Respondiste «No pude identificarlo» en estos aspectos. No te resta: es lo que todavía no estás mirando. Elegí uno y observalo a propósito en tu próximo partido.</p>${chips(an.blind)}</div></section>`:""}
+
+    <section class="rs-sec">
+      <h2>Para tu <span class="o">próximo partido</span></h2>
+      <p class="lead">Tres cosas concretas para llevarte a la cancha.</p>
+      <div class="focus">${an.focus.map(f=>`<div class="fc"><div class="t">${f.t}</div><p>${f.p}</p><div class="doit">${f.d}</div></div>`).join("")}</div>
+    </section>
+
+    ${m.mode==="corta"?`<section class="rs-sec" style="padding-top:0"><div class="more"><div><b>¿Querés ir más a fondo?</b><p>El registro completo suma la previa, los recursos y desplazamientos del rival, tus pausas y qué pasa en tu cabeza y tu cuerpo después del error. Probalo en tu próximo partido.</p></div><button class="btn dark" id="rs-full">Hacer el completo <span>→</span></button></div></section>`:""}
+
+    <section class="rs-sec">${rivalCard(a)}</section>
+
+    <section class="rs-sec">
+      <div class="join">
+        <span class="kick" style="color:var(--naranja)">Comunidad Cancha Cero</span>
+        <h2 style="margin-top:12px">Este registro es <span class="o">el primer paso</span></h2>
+        <p>En la comunidad lo hacemos después de cada partido y lo trabajamos en grupo, con Santiago. Si querés entrar, mandale tu registro y agendá la entrevista de admisión.</p>
+        <form class="form" id="lead" autocomplete="on">
+          <input class="inp" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          <input class="inp" name="contacto" placeholder="WhatsApp o email" required>
+        </form>
+        <div class="ok" id="lead-ok">¡Listo! Santiago ya tiene tu registro.</div>
+        <div class="row">
+          <button class="btn" id="lead-send">Enviar mi registro a Santiago <span>→</span></button>
+          <a class="btn ghost" href="${CONFIG.calendly}" target="_blank" rel="noopener" id="cal">Agendar entrevista de admisión</a>
+        </div>
+        <p class="small-note">Tus respuestas quedan guardadas en este dispositivo. Solo se envían si tocás «Enviar».</p>
+      </div>
+    </section>
+    <div class="rs-end"><button class="btn dark" id="rs-new">Registrar otro partido <span>→</span></button><button class="btn ghost" id="rs-home">Volver al inicio</button></div>
+  </div>`;
+  el.classList.add("on"); el.scrollTop = 0; document.body.classList.add("locked");
+  $("#rs-close").onclick = $("#rs-home").onclick = ()=>{ el.classList.remove("on"); document.body.classList.remove("locked"); refreshLanding(); };
+  $("#rs-new").onclick = ()=>{ el.classList.remove("on"); startRun(false, m.mode||"completa"); };
+  const rf = $("#rs-full"); if(rf) rf.onclick = ()=>{ el.classList.remove("on"); startRun(false, "completa"); };
+  $$(".tabs button",el).forEach(b=>b.onclick=()=>{ $$(".tabs button",el).forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#chainrows").innerHTML = chainRows(a,b.dataset.mode); });
+  if(m.lead){ $("#lead-ok").classList.add("on"); $("#lead").style.display="none"; $("#lead-send").style.display="none"; }
+  $("#lead-send").onclick = ()=>{
+    const f = $("#lead"); if(!f.reportValidity()) return;
+    const lead = {nombre:f.nombre.value.trim(), contacto:f.contacto.value.trim()};
+    m.lead = lead; const ms = load(LS.matches,[]).map(x=>x.id===m.id? m : x); save(LS.matches, ms);
+    send(m, lead);
+    $("#lead-ok").textContent = CONFIG.endpoint ? "¡Listo! Santiago ya tiene tu registro." : "Guardado. (El envío todavía no está conectado: falta configurar el endpoint.)";
+    $("#lead-ok").classList.add("on"); f.style.display="none"; $("#lead-send").style.display="none";
+  };
+  $("#cal").onclick = ()=>send(m, m.lead||null, "calendly");
+}
+
+/* ===================== ENVÍO ===================== */
+function flat(m){
+  const out = {};
+  SECTIONS.forEach(s=>s.qs.forEach(q=>{
+    const v = m.a[q.id];
+    if(v==null){ out[q.id]=""; return; }
+    if(q.t==="matrix") out[q.id] = q.rows.map((r,i)=>`${r}: ${q.o[v[i]]}`).join(" | ");
+    else if(q.o) out[q.id] = Array.isArray(v)? v.map(i=>q.o[i]).join(" | ") : q.o[v];
+    else out[q.id] = v;
+  }));
+  for(let i=1;i<=6;i++) out["nota"+i] = m.a["nota"+i]||"";
+  out.nota = m.a.nota||"";
+  return out;
+}
+function send(m, lead, evt){
+  if(!CONFIG.endpoint) return;
+  const an = analyze(m.a);
+  const payload = {
+    id:m.id, usuario:USER, version:MODE_NAME[m.mode||"completa"], evento:evt||(lead?"lead":"registro"),
+    nombre:lead?.nombre||"", contacto:lead?.contacto||"",
+    fecha_partido:m.a.q1_1, rival:m.a.q1_2, marcador:m.a.score||"",
+    mapa: an.map.map(x=>`${x.t}: ${x.na&&level(x.v)==="na"?x.na:LV[level(x.v)]}`).join(" | "),
+    puntos_ciegos: an.blind.join(" | "),
+    respuestas: flat(m)
+  };
+  try{ fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}); }catch(e){}
+}
+
+// links directos: …/#rapido o …/#completo abren el registro
+if(location.hash==="#rapido") startRun(false,"corta");
+else if(location.hash==="#completo") startRun(false,"completa");
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2600); }
+</script>
+</body>
+</html>
