@@ -18,6 +18,7 @@ function heroP(){
   const p = travel>0 ? clamp01(-r.top/travel) : 0;
   stage.style.setProperty("--p", reduce ? 0 : p.toFixed(4));
   nav.classList.toggle("solid", r.bottom < 90);
+  nav.classList.toggle("mob-bg", scrollY > 20);
   nav.classList.toggle("sobre-crema", !reduce && p > .3 && r.bottom >= 90);
   document.body.classList.toggle("en-hero", r.bottom > innerHeight*.6);
 }

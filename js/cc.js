@@ -61,13 +61,25 @@ window.CC = Object.assign({
   }
 
   // videos de Vimeo: portada liviana, el reproductor carga al tocar
+  const VIMEO_H = {
+    "1098551249":"358f8f15c0", // presentación
+    "1101208987":"c62dc7101b", // Vale y Fabi
+    "1101209130":"fde2eb89bc", // Geraldine
+    "1101209066":"83995f7b7d", // Verónica
+    "1101209023":"778bff8c83", // Jorge
+    "1101208934":"f49ac1a094", // Guillermo
+    "1101209163":"1602c839b2"  // Gonzalo
+  };
   $$(".vid[data-vimeo]").forEach(v=>{
     const go = ()=>{
       if(v.querySelector("iframe")) return;
       const f = document.createElement("iframe");
-      f.src = `https://player.vimeo.com/video/${v.dataset.vimeo}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
-      f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.title = v.getAttribute("aria-label")||"Video";
-      v.appendChild(f); v.querySelector(".play")?.remove();
+      // los videos son "no listados" en Vimeo: sin el código h= el reproductor da "Lo sentimos"
+      const id = v.dataset.vimeo, h = v.dataset.h || VIMEO_H[id];
+      f.src = `https://player.vimeo.com/video/${id}?${h ? "h="+h+"&" : ""}autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+      f.allow = "autoplay; fullscreen; picture-in-picture; clipboard-write"; f.allowFullscreen = true; f.title = v.getAttribute("aria-label")||"Video";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      v.appendChild(f); v.classList.add("playing"); v.querySelector(".play")?.remove();
     };
     v.addEventListener("click", go);
     v.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
