@@ -114,16 +114,19 @@ $("#boards").innerHTML = BOARDS.map(b=>`
     <blockquote>“${esc(b.quote)}”</blockquote><cite>${esc(b.who)}</cite>
   </article>`).join("");
 
+// a = ancho/alto del video · s = zoom · y = de dónde se recorta (0 arriba, .5 centro, 1 abajo).
+// Vale y Fabi y Verónica son grabaciones de pantalla más altas que la tarjeta; Guillermo trae un borde negro.
 const VIDEOS = [
-  {id:"1101208987", name:"Vale y Fabi", q:"No podíamos controlar nuestras emociones durante el juego. Necesitábamos enfocarnos y relajarnos más."},
+  {id:"1101208987", a:1080/2338, s:1, y:.62, name:"Vale y Fabi", q:"No podíamos controlar nuestras emociones durante el juego. Necesitábamos enfocarnos y relajarnos más."},
   {id:"1101209130", name:"Geraldine", q:"Sentía que no era para mí. Después de Cancha Cero me sentí más confiada."},
-  {id:"1101209066", name:"Verónica", q:"Cambié mi actitud frente a los errores. Mi single cambió."},
+  {id:"1101209066", a:1080/2338, s:1.46, y:.5, name:"Verónica", q:"Cambié mi actitud frente a los errores. Mi single cambió."},
   {id:"1101209023", name:"Jorge", q:"Me reconocí en ese lugar y necesitaba orientar mi juego a un nivel competitivo."},
-  {id:"1101208934", name:"Guillermo", q:"Me sentí identificado con todo lo que decía Santi."},
+  {id:"1101208934", s:1.07, y:.5, name:"Guillermo", q:"Me sentí identificado con todo lo que decía Santi."},
   {id:"1101209163", name:"Gonzalo", q:"Es mucho más profundo de lo que pensaba. Me ayudó cuando me sentí estancado."}
 ];
 $("#vrow").innerHTML = VIDEOS.map(v=>`
-  <div class="vid" data-vimeo="${v.id}" role="button" tabindex="0" aria-label="Testimonio de ${esc(v.name)}">
+  <div class="vid" data-vimeo="${v.id}" role="button" tabindex="0" aria-label="Testimonio de ${esc(v.name)}" style="--a:${v.a||9/16};--s:${v.s||1};--y:${v.y??.5}">
+    <img class="th" src="img/testimonios/${v.id}.webp" alt="" loading="lazy"><span class="sh" aria-hidden="true"></span>
     <span class="qm" aria-hidden="true">“</span><span class="play" aria-hidden="true"></span>
     <div class="inr"><small>TESTIMONIO EN VIDEO</small><div><b>${esc(v.name)}</b><p>${esc(v.q)}</p></div></div>
   </div>`).join("");

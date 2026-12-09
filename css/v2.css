@@ -309,6 +309,11 @@ section,header,main,footer{position:relative}
 .v-h span{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .vrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
 .vrow .vid{scroll-snap-align:start;border-radius:22px;aspect-ratio:9/16;background:linear-gradient(165deg,var(--azul),var(--noche))}
+/* miniatura y video con el mismo encuadre: llenan la tarjeta (recorte por video con --a, --s, --y) */
+.vrow .vid img.th,.vrow .vid iframe{position:absolute;inset:auto;width:calc(var(--s,1)*100%);height:calc(56.25% * var(--s,1) / var(--a,.5625));left:calc((100% - var(--s,1)*100%)/2);top:calc((100% - 56.25% * var(--s,1) / var(--a,.5625)) * var(--y,.5));max-width:none;object-fit:cover}
+.vrow .vid .sh{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,20,56,.5),rgba(10,20,56,0) 20%,rgba(10,20,56,0) 46%,rgba(10,20,56,.9) 80%)}
+.vrow .vid .inr{z-index:2}.vrow .vid .qm{z-index:2}
+.vrow .vid.playing img.th{visibility:visible;transform:none}
 .vrow .vid .inr{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
 .vrow .vid .inr small{font:500 11px var(--mono);letter-spacing:.16em;color:var(--naranja-l)}
 .vrow .vid .inr b{display:block;font:900 40px/.92 var(--cond);text-transform:uppercase}
