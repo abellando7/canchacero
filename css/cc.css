@@ -1,0 +1,114 @@
+/*
+VOICE  vestuario: directo, cercano, voseo; nada de motivación barata.
+IDEA   la web es un partido: la noche antes de entrenar lo mental (azul noche, ruido en la cabeza)
+       → la cancha de día con Santi (polvo de ladrillo, claridad). Un marcador fijo lleva el game.
+PICTURE fotos de Santi en polvo con raqueta Yonex azul; líneas de cancha; marcadores de verdad.
+COLOUR azul noche #0A1438 · azul cancha #1E3FCC · naranja #EC5E1A · polvo #C8643F · crema #F4EDE1
+TYPE   Bebas Neue (titulares, números) + Inter (texto) + Archivo Black (stickers)
+*/
+:root{
+  --noche:#0A1438; --noche-2:#121F52; --azul:#1E3FCC; --azul-l:#5B7BFF; --naranja:#EC5E1A; --naranja-d:#B9420B;
+  --polvo:#C8643F; --polvo-d:#A94F2F; --crema:#F4EDE1; --crema-2:#EADFCC; --tinta:#141414; --rojo:#E30A17;
+  --bg:var(--noche); --ink:#fff; --muted:rgba(255,255,255,.72);
+  --gut:clamp(18px,5vw,56px); --max:1180px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color .9s var(--ease),color .6s var(--ease);-webkit-tap-highlight-color:transparent}
+body[data-tone=light]{--ink:var(--tinta);--muted:#4a4136}
+img,svg,video{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.bebas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+.kick{display:inline-block;font:800 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja);margin-bottom:18px}
+.sticker{display:inline-block;font:400 clamp(12px,3vw,15px)/1 "Archivo Black",sans-serif;text-transform:uppercase;background:var(--naranja);color:#fff;padding:.6em .9em .55em;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.2);transform:rotate(-3deg)}
+.sticker.azul{background:var(--azul)}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;text-wrap:balance}
+h2{font-size:clamp(48px,8.4vw,104px)}
+h2 .o{color:var(--naranja)} h2 .a{color:var(--azul-l)}
+body[data-tone=light] h2 .a{color:var(--azul)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:60ch}
+.lead b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:800 16.5px/1 Inter,sans-serif;background:var(--naranja);color:#fff;padding:18px 26px;border-radius:999px;text-decoration:none;box-shadow:0 7px 0 var(--naranja-d);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--naranja-d)}
+.btn span{transition:transform .25s var(--ease)}
+@media (hover:hover){.btn:hover span{transform:translateX(4px)}}
+.btn.azul{background:var(--azul);box-shadow:0 7px 0 #142a8f}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ghost:active{transform:translateY(2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+section,header,main{position:relative}
+.sec{padding:clamp(80px,13vw,160px) 0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:20px;padding:16px var(--gut);transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+.nav .logo img{height:24px;width:auto}
+.nav .logo .n{display:none}
+body[data-tone=light] .nav .logo .b{display:none}
+body[data-tone=light] .nav .logo .n{display:block}
+.nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;font-weight:700;font-size:14px}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--naranja)}
+.nav .btn{padding:12px 18px;font-size:14px;box-shadow:0 4px 0 var(--naranja-d)}
+@media (max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* ---------- marcador (scoreboard) ---------- */
+.score{position:fixed;right:var(--gut);bottom:22px;z-index:41;display:flex;align-items:stretch;background:#0b0f22;color:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:"Bebas Neue",sans-serif;user-select:none}
+.score .who{display:grid;padding:8px 12px;gap:2px;font-size:15px;letter-spacing:.06em;border-right:1px solid #232a4d}
+.score .who span:first-child{color:var(--naranja)}
+.score .pts{display:grid;place-items:center;min-width:64px;padding:0 14px;font-size:34px;line-height:1;background:var(--azul);transition:background .3s}
+.score .pts.game{background:var(--naranja);font-size:26px}
+.score .lab{position:absolute;inset:auto 0 100% auto}
+@media (max-width:600px){.score{bottom:14px;right:14px}.score .who{font-size:13px;padding:6px 10px}.score .pts{min-width:54px;font-size:28px}}
+
+/* ---------- música ---------- */
+.music{position:fixed;left:var(--gut);bottom:22px;z-index:41;display:none;align-items:center;gap:10px;background:#0b0f22;color:#fff;border-radius:99px;padding:10px 16px 10px 12px;font-weight:700;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.music.ok{display:inline-flex}
+.music .eq{display:flex;gap:3px;align-items:flex-end;height:16px}
+.music .eq i{width:3px;background:var(--naranja);height:4px;border-radius:2px}
+.music.on .eq i{animation:eq 1s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-delay:.2s}.music.on .eq i:nth-child(3){animation-delay:.4s}.music.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:16px}}
+@media (max-width:600px){.music{bottom:14px;left:14px}.music b{display:none}}
+
+/* ---------- court lines ---------- */
+.court{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.court svg{position:absolute;left:50%;bottom:-6%;width:max(1400px,140%);transform:translateX(-50%)}
+.court line,.court rect,.court path{stroke:rgba(255,255,255,.55);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+
+/* ---------- flags & creds ---------- */
+.flag{display:inline-block;width:1.4em;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-.12em}
+
+/* ---------- video facade ---------- */
+.vid{position:relative;border-radius:22px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.vid:hover img{transform:scale(1.03)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--naranja);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
+.vid:hover .play{transform:scale(1.08)}
+.vid .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-weight:700;font-size:14px}
+
+/* ---------- scoreboard testimonial ---------- */
+.sb{background:#0b0f22;color:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.sb table{border-collapse:collapse;width:100%;font-family:"Bebas Neue",sans-serif;font-size:26px;line-height:1}
+.sb td{padding:10px 10px;text-align:center;border-bottom:1px solid #1d2448}
+.sb td:first-child{text-align:left;padding-left:18px;font-size:19px;letter-spacing:.04em;width:100%}
+.sb tr.win td{color:#fff}.sb tr.win td:first-child{color:var(--naranja)}
+.sb tr.lose td{color:#7d86ad}
+.sb td.s{min-width:40px}
+.sb td.s sup{font-size:.55em;vertical-align:.7em;margin-left:1px}
+.sb .tag{display:flex;justify-content:space-between;gap:10px;padding:10px 18px;background:var(--azul);font:800 11px/1.2 Inter;letter-spacing:.14em;text-transform:uppercase}
+.sb blockquote{padding:18px 18px 8px;font-size:15.5px;line-height:1.5;color:#dfe3f5;flex:1}
+.sb cite{display:block;padding:0 18px 18px;font-style:normal;font-weight:700;font-size:13.5px;color:var(--naranja)}
+
+footer{padding:50px var(--gut) 110px;text-align:center;font-size:13px;color:var(--muted)}
+footer img{height:20px;width:auto;margin:0 auto 14px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
