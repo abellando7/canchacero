@@ -398,7 +398,7 @@ textarea.inp{min-height:150px;resize:vertical;font-weight:500;font-size:16px;lin
       <p class="lead">Después de cada partido, unos minutos para entender cómo competiste. No solo si ganaste o perdiste: qué observaste, qué sentiste y qué decidiste.</p>
       <div class="modes"><button class="btn dark" data-start="corta">Registro rápido · 4 min <span>→</span></button><button class="btn ghost" data-start="completa">Completo · 10 min</button></div>
       <p class="resume" id="resume">Tenés un registro a medio hacer. <button data-resume>Retomarlo</button></p>
-      <div class="hero-meta"><span>6 bloques</span><span>Rápido: 18 preguntas</span><span>Completo: 44</span><span>Casi todo tocando opciones</span></div>
+      <div class="hero-meta"><span>6 bloques</span><span>Rápido: 18 preguntas</span><span>Completo: 45</span><span>Casi todo tocando opciones</span></div>
     </div>
   </div>
 </header>
@@ -479,7 +479,7 @@ textarea.inp{min-height:150px;resize:vertical;font-weight:500;font-size:16px;lin
     <p>Rival, marcador, cómo llegaste, qué pasó en los puntos importantes. Con eso alcanza para arrancar.</p>
     <div class="pick">
       <button class="mode" data-start="corta"><span class="sticker">Rápido</span><b>18 preguntas · ~4 min</b><p>Lo esencial de cada bloque: el rival, tu estrategia y la cadena completa en los momentos de presión. Para registrar todos tus partidos.</p><em>Empezar →</em></button>
-      <button class="mode full" data-start="completa"><span class="sticker">Completo</span><b>44 preguntas · ~10 min</b><p>Los seis bloques a fondo: la previa, recursos y desplazamientos del rival, tus pausas, y qué pasa en tu cabeza y tu cuerpo después del error.</p><em>Empezar →</em></button>
+      <button class="mode full" data-start="completa"><span class="sticker">Completo</span><b>45 preguntas · ~10 min</b><p>Los seis bloques a fondo: la previa, recursos y desplazamientos del rival, tus pausas, y qué pasa en tu cabeza y tu cuerpo después del error.</p><em>Empezar →</em></button>
     </div>
   </div>
 </section>
@@ -525,7 +525,10 @@ const CONFIG = {
   calendly: "https://calendly.com/canchacero/entrevista-admision-comunidad-2027",
   instagram: "https://www.instagram.com/santiagoromanach/"
 };
-const LS = {draft:"cc_obs_draft_v1", matches:"cc_obs_matches_v1", rivals:"cc_obs_rivals_v1", id:"cc_obs_uid"};
+/* v2 (13/12): cambiaron las opciones de 2.2, 2.3, 2.4, 2.6, 3.2 y 3.4; las respuestas viejas de esas preguntas no se reinterpretan */
+const QVER = 2, QCHANGED = ["q2_2","q2_3","q2_4","q2_6","q3_2","q3_4"];
+const stripOld = (o, ver)=>{ if(ver!==QVER) QCHANGED.forEach(k=>delete o[k]); return o; };
+const LS = {draft:"cc_obs_draft_v2", matches:"cc_obs_matches_v1", rivals:"cc_obs_rivals_v1", id:"cc_obs_uid"};
 
 /* ===================== DATOS: PREGUNTAS ===================== */
 // t: tipo (single|multi|date|rival|result|matrix|note) · o: opciones · sc: puntaje por opción (2 sólido, 1 por momentos, 0 a trabajar, null sin dato)
@@ -550,11 +553,12 @@ const SECTIONS = [
   obj:"Entrenar el ojo: cómo jugaba, qué hacía bien, dónde sufría y qué situaciones lo incomodaban.",
   qs:[
    {id:"q2_1", t:"single", q:"¿Tu rival era diestro o zurdo?", o:["Diestro","Zurdo"], cols:1, k:"Mano"},
-   {id:"q2_2", t:"single", q:"¿Qué estilo de juego tenía?", o:["Jugador agresivo","Jugador regular y consistente de fondo","Jugador con variantes de fondo de cancha","Jugador que buscaba constantemente la red","No pude identificarlo"], k:"Estilo del rival"},
-   {id:"q2_3", t:"multi", q:"¿Cuáles eran sus mejores golpes?", o:["Derecha","Revés","Derecha invertida","Primer saque","Segundo saque","Devolución","Volea","No pude identificarlo"], cols:1, k:"Sus mejores golpes"},
-   {id:"q2_4", t:"multi", q:"¿Cuáles eran sus golpes más vulnerables?", o:["Derecha","Revés","Primer saque","Segundo saque","Devolución","Volea","No pude identificarlo"], cols:1, k:"Sus golpes vulnerables"},
+   {id:"q2_2", t:"single", q:"¿Qué estilo de juego tenía?", o:["Jugador agresivo de fondo","Jugador agresivo que tomaba la red","Jugador consistente y físico","Jugador con mano, con variantes de fondo","No pude identificarlo"], k:"Estilo del rival"},
+   {id:"q2_3", t:"multi", q:"¿Cuáles eran sus mejores golpes de fondo?", o:["Derecha cruzada","Derecha paralela","Derecha invertida cruzada","Derecha invertida paralela","Revés con top/plano cruzado","Revés con top/plano paralelo","Revés con slice cruzado","Revés con slice paralelo","No pude identificarlo"], cols:1, k:"Sus mejores golpes de fondo"},
+   {id:"q2_3s", t:"matrix", q:"¿A dónde te sacaba la mayoría de los puntos?", rows:["Del lado par","Del lado impar"], o:["A tu derecha","Al medio","A tu revés","No lo observé"], mh:"Marcá una dirección para cada lado.", bl:"Su saque", k:"Dirección de su saque"},
+   {id:"q2_4", t:"multi", q:"¿Cuáles de tus pelotas eran las que más le costaban?", o:["Alto por revés","Alto por derecha","Bajo por revés","Bajo por derecha","Cuando lo hacía correr por revés","Cuando lo hacía correr por derecha","Cuando lo hacía correr hacia adelante","No pude identificarlo"], cols:1, k:"Tus pelotas que le costaban"},
    {id:"q2_5", t:"single", q:"¿Desde qué lado de la cancha jugaba mejor?", o:["Lado par","Lado impar","Ambos lados por igual","No pude identificarlo"], cols:1, k:"Su mejor lado"},
-   {id:"q2_6", t:"multi", q:"¿Qué recursos usaba bien tu rival?", o:["Jugaba pelotas profundas y pesadas","Jugaba pelotas altas","Cambiaba alturas y ritmos","Usaba bien el slice","Usaba bien el drop","Abría la cancha con ángulos","Usaba ángulos cortos","Tomaba la pelota temprano","Hacía approach y subía a la red","Tenía buena mano y sensibilidad","No pude identificarlo"], cols:1, k:"Sus recursos"},
+   {id:"q2_6", t:"multi", q:"¿Qué es lo que más te costaba de lo que él hacía?", o:["Pelotas profundas a mi derecha","Pelotas profundas a mi revés","Pelotas bajas por mi derecha","Pelotas bajas por mi revés","Cuando me hacía correr por revés","Cuando me hacía correr por derecha","Cuando me hacía correr hacia adelante","No pude identificarlo"], cols:1, k:"Lo que te costaba de su juego"},
    {id:"q2_7", t:"matrix", q:"¿Cómo se desplazaba dentro de la cancha?", rows:["Laterales","Hacia adelante y en diagonal","Hacia atrás"], o:["Bien","Regular","Mal","No lo observé"], k:"Sus desplazamientos"},
    {id:"q2_8", t:"multi", q:"¿Qué tipo de pelota lo incomodaba más?", o:["Pelotas altas","Pelotas profundas y pesadas","Pelotas bajas con slice","Pelotas anguladas","Pelotas rápidas que le sacaban tiempo","Pelotas cortas y drops","Pelotas al cuerpo","Cambios de ritmo y velocidad","No pude identificarlo"], cols:1, k:"Lo que lo incomodaba"},
    {id:"q2_9", t:"multi", q:"¿En qué situaciones se sentía más cómodo?", o:["Recibiendo pelotas rápidas","Recibiendo pelotas sin peso","Recibiendo pelotas cortas","Jugando siempre al mismo ritmo","Jugando puntos largos","Teniendo tiempo para acomodarse","Tomando la iniciativa","Defendiendo y aprovechando la velocidad del otro","No pude identificarlo"], cols:1, k:"Donde estaba cómodo"}
@@ -563,9 +567,9 @@ const SECTIONS = [
   obj:"Si usaste lo que observaste para armar una estrategia, llevar el juego a tus fortalezas y encontrar soluciones.",
   qs:[
    {id:"q3_1", t:"single", q:"¿Pudiste identificar un patrón de juego que incomodara a tu rival?", o:["Sí, claramente","Por momentos","No pude identificarlo"], sc:[2,1,0], k:"Patrón que lo incomodara"},
-   {id:"q3_2", t:"multi", q:"¿Qué patrones o recursos te funcionaron mejor?", o:["Jugar sobre el golpe más débil del rival","Abrir la cancha con pelotas anguladas","Jugar pelotas profundas y pesadas","Tomar la pelota temprano para sacarle tiempo","Jugar pelotas altas y profundas","Cambiar alturas y ritmos","Usar el slice","Usar el drop","Hacer approach y subir a la red","Mover al rival hacia adelante y hacia atrás","Llevar el juego hacia mi mejor golpe","No encontré un patrón claro"], cols:1, k:"Lo que te funcionó"},
+   {id:"q3_2", t:"multi", q:"¿Qué patrones o recursos te funcionaron mejor?", o:["Jugar sobre su golpe débil y hacerlo correr por el otro lado","Abrir la cancha con ángulos","Jugar profundo","Jugar corto para acercarlo a la red","Proponer cambio de ritmos y efectos","Subir a la red","Hacerlo subir a la red","No encontré un patrón claro"], cols:1, k:"Lo que te funcionó"},
    {id:"q3_3", t:"single", q:"¿Pudiste llevar el juego hacia tus fortalezas?", o:["Sí, durante gran parte del partido","Solamente por momentos","No, terminé jugando lo que proponía el rival","No pude identificarlo"], sc:[2,1,0,null], k:"Juego hacia tus fortalezas"},
-   {id:"q3_4", t:"single", q:"Cuando tu patrón no funcionaba, ¿qué hiciste?", o:["Busqué una variante para incomodar al rival","Insistí con el mismo patrón porque era la decisión correcta","Seguí insistiendo sin encontrar una solución","Empecé a improvisar","Me quedé sin una idea clara de juego","No necesité modificar mi patrón"], sc:[2,2,0,0,0,null]},
+   {id:"q3_4", t:"single", q:"Cuando tu patrón no funcionaba, ¿qué hiciste?", o:["Busqué una variante para incomodar al rival","Insistí con el mismo patrón porque era la decisión correcta","Seguí insistiendo sin encontrar una solución","Empecé a improvisar","Me quedé sin una idea clara de juego","Me sostuve en mi plan de emergencia","No necesité modificar mi patrón"], sc:[2,2,0,0,0,2,null]},
    {id:"q3_5", t:"single", q:"¿Pudiste sostener lo que estaba funcionando?", o:["Sí, durante gran parte del partido","Por momentos","No, cambié mi forma de jugar aunque funcionaba","No encontré algo que funcionara claramente"], sc:[2,1,0,null]},
    {id:"q3_6", t:"multi", q:"¿Dónde estuvo puesta principalmente tu atención?", o:["En observar al rival","En identificar qué necesitaba el punto","En ejecutar mi patrón de juego","En mis golpes y mi técnica","En mis sensaciones con la pelota","En mis errores","En el resultado y el marcador","En lo que podían pensar los demás"], cols:1, k:"Tu atención"}
   ]},
@@ -679,7 +683,7 @@ document.addEventListener("click",e=>{
   const sb = e.target.closest("[data-start]"); if(sb) startRun(false, sb.dataset.start||"completa");
   if(e.target.closest("[data-resume]")) startRun(true);
   const o = e.target.closest("[data-open]");
-  if(o){ const m = load(LS.matches,[]).find(x=>x.id===o.dataset.open); if(m) showSummary(m,false); }
+  if(o){ const m = load(LS.matches,[]).find(x=>x.id===o.dataset.open); if(m) showSummary(m.ver===QVER? m : {...m, a:stripOld({...m.a}, m.ver)},false); }
 });
 
 /* ===================== RUNNER ===================== */
@@ -724,7 +728,7 @@ function onLeave(sc){
   if(sc.q && sc.q.id==="q1_2"){
     const rv = load(LS.rivals,{})[normName(st.a.q1_2)];
     if(rv && st.prefilled!==normName(st.a.q1_2)){
-      Object.entries(rv.obs||{}).forEach(([k,v])=>{ st.a[k] = JSON.parse(JSON.stringify(v)); });
+      Object.entries(stripOld({...(rv.obs||{})}, rv.ver)).forEach(([k,v])=>{ st.a[k] = JSON.parse(JSON.stringify(v)); });
       st.prefilled = normName(st.a.q1_2);
     }
   }
@@ -845,8 +849,8 @@ function renderQ(w, q, s){
     });
   }
   else if(q.t==="matrix"){
-    const cur = a[q.id] || [null,null,null];
-    h += `<p class="qh">Evaluá cada desplazamiento por separado.</p><div class="mx">` + q.rows.map((r,ri)=>`<div><h4>${r}</h4><div class="pills">${q.o.map((o,oi)=>`<button class="pill${cur[ri]===oi?" sel":""}${NPI.test(o)?" npi-o":""}" data-r="${ri}" data-o="${oi}">${o}</button>`).join("")}</div></div>`).join("") + `</div>`;
+    const cur = a[q.id] || q.rows.map(()=>null);
+    h += `<p class="qh">${q.mh||"Evaluá cada desplazamiento por separado."}</p><div class="mx">` + q.rows.map((r,ri)=>`<div><h4>${r}</h4><div class="pills">${q.o.map((o,oi)=>`<button class="pill${cur[ri]===oi?" sel":""}${NPI.test(o)?" npi-o":""}" data-r="${ri}" data-o="${oi}">${o}</button>`).join("")}</div></div>`).join("") + `</div>`;
     w.innerHTML = h;
     $$(".pill",w).forEach(p=>p.onclick=()=>{
       const ri=+p.dataset.r, oi=+p.dataset.o; cur[ri]=oi; a[q.id]=cur;
@@ -862,7 +866,7 @@ function validate(){
   else if(q.t==="multi") ok = Array.isArray(v) && v.length>0;
   else if(q.t==="date") ok = !!v;
   else if(q.t==="rival") ok = !!(v && v.trim());
-  else if(q.t==="matrix") ok = Array.isArray(v) && v.every(x=>x!=null);
+  else if(q.t==="matrix") ok = Array.isArray(v) && v.length===q.rows.length && v.every(x=>x!=null);
   R.next.disabled = !ok;
   if(q.t==="multi") R.hint.textContent = ok ? `${v.length} marcada${v.length>1?"s":""}` : "Marcá al menos una";
 }
@@ -877,15 +881,15 @@ document.addEventListener("keydown",e=>{
 
 /* ===================== FIN ===================== */
 function finish(){
-  const m = {id:st.id, mode:st.mode||"completa", a:st.a, done:new Date().toISOString(), started:st.started};
+  const m = {id:st.id, ver:QVER, mode:st.mode||"completa", a:st.a, done:new Date().toISOString(), started:st.started};
   const ms = load(LS.matches,[]).filter(x=>x.id!==m.id); ms.push(m); save(LS.matches, ms.slice(-60));
   // guardar ficha del rival
   const key = normName(st.a.q1_2);
   if(key){
     const rivals = load(LS.rivals,{}); const prev = rivals[key];
-    const obs = {...(prev?.obs||{})}; SECTIONS[1].qs.forEach(q=>{ if(st.a[q.id]!=null) obs[q.id]=st.a[q.id]; });
+    const obs = stripOld({...(prev?.obs||{})}, prev?.ver); SECTIONS[1].qs.forEach(q=>{ if(st.a[q.id]!=null) obs[q.id]=st.a[q.id]; });
     const ids = new Set([...(prev?.ids||[]), m.id]);
-    rivals[key] = {nombre:st.a.q1_2.trim(), obs, updated:new Date().toISOString(), ids:[...ids], partidos:ids.size};
+    rivals[key] = {nombre:st.a.q1_2.trim(), ver:QVER, obs, updated:new Date().toISOString(), ids:[...ids], partidos:ids.size};
     save(LS.rivals, rivals);
   }
   localStorage.removeItem(LS.draft);
@@ -924,7 +928,7 @@ function analyze(a){
   const blind = [];
   SECTIONS.forEach(s=>s.qs.forEach(q=>{
     if(q.if && !q.if(a)) return; const v=a[q.id]; if(v==null || !q.o) return;
-    if(q.t==="matrix"){ v.forEach((x,ri)=>{ if(NPI.test(q.o[x])) blind.push(`Desplazamiento ${q.rows[ri].toLowerCase()}`); }); return; }
+    if(q.t==="matrix"){ v.forEach((x,ri)=>{ if(NPI.test(q.o[x])) blind.push(`${q.bl||"Desplazamiento"} ${q.rows[ri].toLowerCase()}`); }); return; }
     const labels = Array.isArray(v)? v.map(i=>q.o[i]) : [q.o[v]];
     if(labels.some(l=>/^No pude identificarlo/.test(l))) blind.push(q.k || q.q.replace(/[¿?]/g,""));
   }));
@@ -995,14 +999,16 @@ function rivalCard(a){
   const tags = clean([one("q2_1"), one("q2_2"), one("q2_5")!=null && !NPI.test(one("q2_5")) ? "Mejor desde el "+one("q2_5").toLowerCase() : null]);
   const line = (l,e)=>{const c=clean(l); return c.length? esc(c.join(", ")) : `<span style="opacity:.7">${e}</span>`;};
   const inc = clean(g("q2_8")), vul = clean(g("q2_4"));
-  const plan = (vul.length && inc.length) ? `Para la revancha: su golpe más vulnerable es ${vul[0].toLowerCase()} y le incomodan ${inc[0].toLowerCase()}. Armá tu patrón con eso.`
-    : vul.length ? `Para la revancha: su golpe más vulnerable es ${vul[0].toLowerCase()}. Llevá el juego ahí.`
-    : inc.length ? `Para la revancha: le incomodan ${inc[0].toLowerCase()}. Armá tu patrón con eso.`
+  const lc = x=>x.charAt(0).toLowerCase()+x.slice(1);
+  const plan = (vul.length && inc.length) ? `Para la revancha: llevalo a lo que más le costaba (${lc(vul[0])}) y buscá lo que lo incomodaba (${lc(inc[0])}).`
+    : vul.length ? `Para la revancha: llevalo a lo que más le costaba (${lc(vul[0])}).`
+    : inc.length ? `Para la revancha: buscá lo que lo incomodaba (${lc(inc[0])}). Armá tu patrón con eso.`
     : "La próxima vez que lo enfrentes, poné el ojo en qué pelota lo incomoda.";
+  const mx = id=>{const q=QBY[id], v=a[id]; return (v||[]).map((x,i)=>x==null||NPI.test(q.o[x])? null : `${q.rows[i].replace(/^Del lado (.)/,(m,c)=>c.toUpperCase())}: ${q.o[x].toLowerCase()}`).filter(Boolean);};
   return `<div class="rival clay"><div class="lines"><i></i></div>
     <span class="kick" style="opacity:.8;display:block;margin-bottom:10px">Ficha guardada</span><h3>${esc(name)}</h3>
     <div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-    <div class="rgrid">${[["q2_3","Mejores golpes"],["q2_4","Golpes vulnerables"],["q2_8","Lo incomodaba"],["q2_9","Cómodo cuando"]].filter(([id])=>a[id]!=null).map(([id,t])=>`<div><b>${t}</b><p>${line(g(id),"Sin identificar")}</p></div>`).join("")}</div>
+    <div class="rgrid">${[["q2_3","Mejores golpes de fondo"],["q2_3s","Su saque"],["q2_4","Le costaban"],["q2_6","Te costaba"],["q2_8","Lo incomodaba"],["q2_9","Cómodo cuando"]].filter(([id])=>a[id]!=null).map(([id,t])=>`<div><b>${t}</b><p>${line(QBY[id].t==="matrix"? mx(id) : g(id),"Sin identificar")}</p></div>`).join("")}</div>
     <p style="margin-top:16px;font-weight:700">${esc(plan)}</p></div>`;
 }
 
