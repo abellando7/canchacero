@@ -5,7 +5,7 @@ window.CC = Object.assign({
   stripeComunidad: "https://buy.stripe.com/eVq7sNfhh19w7LSfUZcEw0c",
   whatsapp: "5491160458914",
   // Apps Script que guarda los datos de compra (ver comunidad-apps-script.gs). Vacío = no se envía.
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbyQq89ruvC6ErFBbweFrH9dsIaesN0xcxleqnK4tndWq1C4h2dxeABNR93xuYiFkVU/exec",
   musica: "audio/cattaneo.mp3"
 }, window.CC || {});
 

@@ -9,7 +9,7 @@
 <link rel="icon" href="../img/pelota-de-tenis.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="../img/santi-recorte-2.webp">
-<link rel="stylesheet" href="../css/v2.css?v=5">
+<link rel="stylesheet" href="../css/v2.css?v=6">
 <style>
 /* ---------- base de la landing ---------- */
 .sec{padding:clamp(90px,10vw,160px) 0}
@@ -172,11 +172,14 @@
 @media (min-width:980px){#sumate .grid{grid-template-columns:1fr 1fr;gap:70px}}
 #sumate .kick i{background:#fff}
 #sumate .lead{color:rgba(255,255,255,.9);margin-top:18px}
-.price{display:flex;align-items:flex-end;gap:14px;margin:34px 0 8px}
-.price b{font:900 clamp(96px,11vw,150px)/.76 var(--cond);white-space:nowrap;letter-spacing:-.02em}
-.price b small{font-size:.34em;margin-right:6px;color:var(--marron)}
-.price span{font:800 24px/1 var(--cond);text-transform:uppercase;padding-bottom:8px}
-.price span small{display:block;font:500 11px/1.5 var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.8);margin-top:6px}
+#sumate .sub{margin:22px 0 0;font:800 clamp(24px,2.3vw,34px)/1.05 Inter;letter-spacing:-.03em;color:var(--marron);max-width:20ch}
+.col-der{display:grid;gap:18px}
+.charla{border:1.5px solid rgba(255,255,255,.55);border-radius:28px;padding:clamp(24px,3.4vw,36px);background:rgba(43,18,6,.16)}
+.charla h3{margin:0 0 10px;font:900 clamp(30px,2.8vw,40px)/1 var(--cond);text-transform:uppercase}
+.charla p{margin:0 0 22px;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.92)}
+.charla .btn{color:#fff;font-size:18px;padding:16px 26px}
+.charla .btn:hover{background:#fff;color:var(--marron)}
+@media (max-width:519px){.charla .btn{width:100%;justify-content:center}}
 .chk{list-style:none;padding:0;display:grid;gap:12px;margin:28px 0}
 .chk li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:16.5px}
 .chk li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EC5E1A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
@@ -193,8 +196,25 @@
 .form .btn{width:100%;justify-content:center;margin-top:10px;font-size:21px;padding:21px}
 .form .btn[disabled]{opacity:.6;pointer-events:none}
 .form .safe{display:flex;gap:8px;align-items:center;justify-content:center;margin:16px 0 0;font-size:13px;color:#6b5a50;font-weight:600}
-.form .alt{margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:#4a3328;text-align:center}
-.form .alt a{font-weight:800;color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- autoobservación: visible, bloqueada para no miembros ---------- */
+.miembros{margin-top:16px;display:grid;gap:26px;align-items:center;background:var(--noche);color:#fff;border-radius:28px;padding:clamp(26px,4vw,48px);overflow:hidden}
+@media (min-width:900px){.miembros{grid-template-columns:1.15fr .85fr;gap:50px}}
+.m-tag{display:inline-flex;align-items:center;gap:9px;background:var(--naranja);border-radius:99px;padding:8px 15px 7px;font:700 14px var(--cond);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+.m-tag svg,.m-lock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.miembros h3{margin:18px 0 12px;font:900 clamp(40px,4.4vw,64px)/.88 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.miembros p{margin:0;color:rgba(255,255,255,.8);font-size:16.5px;max-width:52ch}
+.miembros small{display:block;margin:16px 0 26px;font:500 11.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--azul-l)}
+.miembros .btn{color:#fff}
+.miembros .btn:hover{background:#fff;color:var(--marron)}
+.m-mock{position:relative;justify-self:center;width:min(100%,360px)}
+.m-q{background:var(--crema);border-radius:22px;padding:22px;display:grid;gap:9px;filter:blur(3px);opacity:.55;transform:rotate(2deg)}
+.m-q small{font:500 11px var(--mono);letter-spacing:.2em;color:var(--naranja)}
+.m-q b{font:900 26px/1 var(--cond);text-transform:uppercase;color:var(--marron);margin-bottom:6px}
+.m-q i{display:block;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.m-q i.sel{background:var(--naranja);border-color:var(--naranja)}
+.m-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#fff;color:var(--marron);display:grid;place-items:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.m-lock svg{width:30px;height:30px}
 
 footer p{margin:0;text-transform:none;letter-spacing:.04em;font-family:Inter;font-size:13px;line-height:1.6}
 footer p a{text-decoration:underline;text-underline-offset:3px}
@@ -296,7 +316,7 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
     <h2 class="h2 rv" style="max-width:16ch">Todo lo que te apasiona del tenis, <span class="o">en un mismo lugar</span></h2>
     <p class="lead rv" style="margin-top:20px">Seguí aprendiendo, entrenando tu mentalidad y acercándote al mundo del tenis profesional, sin importar tu nivel de juego.</p>
     <div class="incl">
-      <article class="top rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Encuentros semanales con el Lic. Santiago Romañach</h3><p>Entrená tu mentalidad todas las semanas. Incorporá herramientas psicológicas, tácticas y estratégicas, resolvé dudas y trabajá sobre situaciones reales de competencia.</p></article>
+      <article class="top rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Encuentros semanales conmigo</h3><p>Entrená tu mentalidad todas las semanas. Incorporá herramientas psicológicas, tácticas y estratégicas, resolvé dudas y trabajá sobre situaciones reales de competencia.</p></article>
       <article class="top nar rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3>Jugadores profesionales invitados</h3><p>Conocé de primera mano cómo piensan, entrenan, gestionan la presión y atraviesan las dificultades quienes viven del tenis.</p></article>
       <article class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><h3>Entrenadores y referentes</h3><p>Entrenadores de jugadores profesionales, invitados especiales y referentes que comparten lo que saben.</p></article>
       <article class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg></span><h3>Capacitación permanente</h3><p>Seguí sumando conocimientos y perspectivas para entender mejor el juego y evolucionar.</p></article>
@@ -304,6 +324,19 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
       <article class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Tu mismo idioma</h3><p>Compartí objetivos, dudas, aprendizajes y victorias con jugadores que sienten el tenis como vos.</p></article>
       <article class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7S10 3 7.5 3a2 2 0 0 0 0 4H12zM12 7s2-4 4.5-4a2 2 0 0 1 0 4H12z"/></svg></span><h3>Beneficios con sponsors</h3><p>Descuentos y beneficios especiales de nuestros sponsors por ser parte de Cancha Cero.</p></article>
       <article class="rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg></span><h3>Sorteos exclusivos</h3><p>Sorteos y oportunidades especiales solo para miembros.</p></article>
+    </div>
+    <div class="miembros rv" id="autoobservacion">
+      <div class="m-txt">
+        <span class="m-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Exclusivo para miembros</span>
+        <h3>Autoobservación competitiva</h3>
+        <p>Mi herramienta para registrar cada partido: qué observaste, qué pensaste, qué sentiste y qué decidiste. Te devuelve un resumen con tus puntos ciegos, la ficha de tu rival y tres focos para el próximo partido.</p>
+        <small>Disponible para miembros de la Comunidad y jugadores del programa Cancha Cero.</small>
+        <a class="btn linea" href="../autoobservacion/">Entrar con mi email <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="m-mock" aria-hidden="true">
+        <div class="m-q"><small>2 . 2</small><b>¿Qué estilo de juego tenía?</b><i></i><i></i><i class="sel"></i><i></i></div>
+        <span class="m-lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+      </div>
     </div>
     <div class="center-cta"><a class="btn" href="#sumate">Quiero ser parte de la comunidad <span aria-hidden="true">→</span></a></div>
   </div>
@@ -376,31 +409,39 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
       <div>
         <span class="kick" style="color:#fff"><i></i>09 / Sumate</span>
         <h2 class="h2 rv" style="font-size:clamp(46px,5.6vw,84px)">Sé parte de la comunidad Cancha Cero</h2>
-        <p class="lead">Sumate a jugadores que comparten tu pasión, tu compromiso y tus ganas de mejorar.</p>
-        <div class="price"><b><small>USD</small>250</b><span>por año<small>Equivale a USD 20,83 por mes</small></span></div>
+        <p class="sub rv">No necesitás ser profesional para sentir el tenis como uno.</p>
+        <p class="lead">Sumate a un espacio de entrenamiento, aprendizaje y crecimiento permanente, junto a jugadores que comparten tu pasión, tu compromiso y tus ganas de superarte.</p>
         <ul class="chk">
-          <li>Encuentros semanales con Santiago</li>
-          <li>Profesionales, entrenadores y referentes invitados</li>
-          <li>Encuentros presenciales</li>
-          <li>Beneficios con sponsors y sorteos para miembros</li>
+          <li>Encuentros semanales conmigo.</li>
+          <li>Profesionales y referentes invitados.</li>
+          <li>Herramientas de entrenamiento mental.</li>
+          <li>Desarrollo técnico, físico y mental.</li>
+          <li>Encuentros presenciales.</li>
+          <li>Beneficios exclusivos y sorteos.</li>
         </ul>
       </div>
-      <form class="form" id="form" novalidate>
-        <h3>Completá tus datos</h3>
-        <p>Así te damos la bienvenida y el acceso. Después pasás al pago seguro.</p>
-        <div class="row two">
-          <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
-          <label>Apellido<input name="apellido" autocomplete="family-name" required></label>
+      <div class="col-der">
+        <form class="form" id="form" novalidate>
+          <h3>¿Ya decidiste sumarte?</h3>
+          <p>Completá tus datos y empezá a formar parte de la Comunidad Cancha Cero.</p>
+          <div class="row two">
+            <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+            <label>Apellido<input name="apellido" autocomplete="family-name" required></label>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+            <label>Celular con código de país<input name="celular" type="tel" autocomplete="tel" inputmode="tel" placeholder="+54 9 11 1234 5678" required></label>
+          </div>
+          <div class="err" id="err" role="alert"></div>
+          <button class="btn" type="submit">Adquirir comunidad <span aria-hidden="true">→</span></button>
+          <p class="safe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro a través de Stripe.</p>
+        </form>
+        <div class="charla">
+          <h3>¿Preferís conversar antes?</h3>
+          <p>Agendá una llamada con nuestro equipo para que podamos conocer tu situación actual como jugador, entender qué estás buscando mejorar, realizar un diagnóstico inicial y explicarte cómo podemos acompañarte.</p>
+          <a class="btn linea" data-link="calendlyComunidad" href="#" target="_blank" rel="noopener">Quiero agendar una llamada <span aria-hidden="true">→</span></a>
         </div>
-        <div class="row" style="margin-top:12px">
-          <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-          <label>Celular (con código de país)<input name="celular" type="tel" autocomplete="tel" inputmode="tel" placeholder="+54 9 11 1234 5678" required></label>
-        </div>
-        <div class="err" id="err" role="alert"></div>
-        <button class="btn" type="submit">Ir al pago · USD 250 <span aria-hidden="true">→</span></button>
-        <p class="safe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro con tarjeta a través de Stripe</p>
-        <p class="alt">¿Preferís hablar antes de sumarte? <a data-link="calendlyComunidad" href="#" target="_blank" rel="noopener">Agendá una entrevista de admisión</a></p>
-      </form>
+      </div>
     </div>
   </div>
 </section>
@@ -476,7 +517,7 @@ f.addEventListener("submit", async e=>{
   if(d.celular.replace(/\D/g,"").length<8) bad.push("celular");
   ["nombre","apellido","email","celular"].forEach(k=>f[k].setAttribute("aria-invalid", bad.includes(k)));
   if(bad.length){ err.textContent = "Revisá: " + bad.join(", ") + "."; f[bad[0]].focus(); return; }
-  const btn = f.querySelector("button"); btn.disabled = true; btn.firstChild.textContent = "Te llevamos al pago… ";
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.firstChild.textContent = "Te llevamos al pago… ";
   const id = "cc" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
   const lead = {...d, id, estado:"fue al pago", origen:"landing comunidad", fecha:new Date().toISOString()};
   try{ localStorage.setItem(KEY, JSON.stringify(lead)); }catch(e){}
@@ -488,6 +529,6 @@ f.addEventListener("submit", async e=>{
 });
 }
 </script>
-<script src="../js/cc.js?v=3"></script>
+<script src="../js/cc.js?v=4"></script>
 </body>
 </html>
