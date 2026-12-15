@@ -6,7 +6,9 @@ window.CC = Object.assign({
   whatsapp: "5491160458914",
   // Apps Script que guarda los datos de compra (ver comunidad-apps-script.gs). Vacío = no se envía.
   endpoint: "https://script.google.com/macros/s/AKfycbyQq89ruvC6ErFBbweFrH9dsIaesN0xcxleqnK4tndWq1C4h2dxeABNR93xuYiFkVU/exec",
-  musica: "audio/cattaneo.mp3"
+  musica: "audio/cattaneo.mp3",
+  // Fin del precio de lanzamiento (hora argentina). Pasada la fecha, la cuenta regresiva desaparece sola. Vacío = sin cuenta.
+  lanzamientoHasta: "2026-12-19T23:59:59-03:00"
 }, window.CC || {});
 
 (function(){
@@ -14,6 +16,23 @@ window.CC = Object.assign({
 
   // links que dependen de la config
   $$("[data-link]").forEach(a=>{ const v = CC[a.dataset.link]; if(v){ a.href = a.dataset.link==="whatsapp" ? "https://wa.me/"+v : v; } });
+
+  // cuenta regresiva del precio de lanzamiento: [data-cuenta] con [data-u=d|h|m|s|txt]
+  const cuentas = $$("[data-cuenta]"), fin = Date.parse(CC.lanzamientoHasta||"");
+  if(cuentas.length && fin > Date.now()){
+    const dd = n=>String(n).padStart(2,"0");
+    const pintar = ()=>{
+      const r = Math.max(0, fin - Date.now()), t = Math.floor(r/1000);
+      const d = Math.floor(t/86400), h = Math.floor(t%86400/3600), m = Math.floor(t%3600/60), s = t%60;
+      if(r<=0){ cuentas.forEach(c=>c.hidden=true); clearInterval(iv); return; }
+      cuentas.forEach(c=>{
+        $$("[data-u]",c).forEach(el=>{ const u = el.dataset.u;
+          el.textContent = u==="d" ? d : u==="h" ? dd(h) : u==="m" ? dd(m) : u==="s" ? dd(s) : `${d}d ${dd(h)}h ${dd(m)}m ${dd(s)}s`; });
+        c.hidden = false;
+      });
+    };
+    const iv = setInterval(pintar, 1000); pintar();
+  }
 
   // mundo continuo: cada sección define fondo y tono
   const secs = $$("[data-bg]");

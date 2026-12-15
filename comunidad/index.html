@@ -216,6 +216,23 @@
 .m-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#fff;color:var(--marron);display:grid;place-items:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .m-lock svg{width:30px;height:30px}
 
+/* ---------- cuenta regresiva: precio de lanzamiento ---------- */
+[data-cuenta][hidden]{display:none!important}
+.cuenta-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:22px 0 0;padding:11px 18px 10px;border-radius:99px;background:var(--marron);color:#fff;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.cuenta-pill .lbl{display:inline-flex;align-items:center;gap:10px}
+.cuenta-pill .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 0 rgba(236,94,26,.7);animation:latido 1.6s infinite}
+.cuenta-pill b{font:800 21px/1 var(--cond);letter-spacing:.04em;color:var(--naranja);font-variant-numeric:tabular-nums}
+@keyframes latido{70%{box-shadow:0 0 0 9px rgba(236,94,26,0)}100%{box-shadow:0 0 0 0 rgba(236,94,26,0)}}
+@media (prefers-reduced-motion:reduce){.cuenta-pill .dot{animation:none}}
+@media (max-width:519px){.cuenta-pill{border-radius:20px;padding:13px 18px 12px;font-size:10.5px;letter-spacing:.07em}}
+.cuenta{margin:0 0 24px;padding:18px 18px 16px;border-radius:20px;background:var(--marron);color:#fff;text-align:center}
+.cuenta p{margin:0 0 12px;font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.cuenta p strong{display:block;margin-bottom:3px;color:var(--naranja);font-weight:500}
+.cuenta .u{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cuenta .u span{display:grid;gap:4px;padding:10px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08)}
+.cuenta .u b{font:900 clamp(38px,4vw,50px)/.9 var(--cond);color:#fff;font-variant-numeric:tabular-nums}
+.cuenta .u small{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--naranja)}
+
 footer p{margin:0;text-transform:none;letter-spacing:.04em;font-family:Inter;font-size:13px;line-height:1.6}
 footer p a{text-decoration:underline;text-underline-offset:3px}
 </style>
@@ -243,6 +260,7 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
     <h1>No necesitás vivir del tenis para vivirlo <em>como un profesional.</em></h1>
     <p class="lead">Un espacio de entrenamiento mental, aprendizaje continuo y conexión con jugadores que sienten el tenis de la misma manera que vos. Seguí evolucionando, aprendé a competir mejor y disfrutá más del deporte que tanto te apasiona.</p>
     <a class="btn" href="#sumate">Quiero ser parte de la comunidad <span aria-hidden="true">→</span></a>
+    <div class="cuenta-pill" data-cuenta hidden><span class="lbl"><i class="dot" aria-hidden="true"></i>Precio de lanzamiento · termina en</span><b data-u="txt">4d 00h 00m 00s</b></div>
     <div class="mil"><b>+1.000</b><span>jugadores ya pasaron por<br>el programa de Cancha Cero</span></div>
   </div>
 </header>
@@ -422,6 +440,10 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="col-der">
         <form class="form" id="form" novalidate>
+          <div class="cuenta" data-cuenta hidden role="timer" aria-live="off">
+            <p><strong>Precio de lanzamiento</strong>termina en</p>
+            <div class="u"><span><b data-u="d">4</b><small>días</small></span><span><b data-u="h">00</b><small>horas</small></span><span><b data-u="m">00</b><small>min</small></span><span><b data-u="s">00</b><small>seg</small></span></div>
+          </div>
           <h3>¿Ya decidiste sumarte?</h3>
           <p>Completá tus datos y empezá a formar parte de la Comunidad Cancha Cero.</p>
           <div class="row two">
@@ -529,6 +551,6 @@ f.addEventListener("submit", async e=>{
 });
 }
 </script>
-<script src="../js/cc.js?v=4"></script>
+<script src="../js/cc.js?v=5"></script>
 </body>
 </html>
